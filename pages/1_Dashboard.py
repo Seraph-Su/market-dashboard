@@ -756,14 +756,22 @@ if ldr_status is not None and L is not None:
     if ldr_status == 'green':
         ldr_open, ldr_reason = True,  f"領頭股綠燈（{L['h0']}/{L['n']}）"
     elif ldr_status == 'yellow' and _d10 <= -0.5:
-        ldr_open, ldr_reason = True,  "惡化黃（綠→黃）：回測 EV ≈ 綠燈，仍屬開門狀態"
+        ldr_open, ldr_reason = True,  ("惡化黃（綠→黃）：規則上仍屬開門，但屬邊際狀態——2026-12 以結構停損重測，"
+                                        "怪物股在此狀態觸發均 +0.29R，低於穩定綠燈的 +0.39R，"
+                                        "也明顯低於紅燈結束後剛轉綠 20 日內的 +0.95R")
     elif ldr_status == 'yellow':
         ldr_open, ldr_reason = False, "修復黃（紅→黃）：回測 EV ≈ 紅燈，禁區，等真正轉綠"
     else:
         ldr_open, ldr_reason = False, f"領頭股紅燈（{L['h0']}/{L['n']}）"
 
     can_enter = ldr_open and not veto_active
-    if can_enter:
+    _marginal = (ldr_status == 'yellow')          # 惡化黃：開門但屬邊際
+    if can_enter and _marginal:
+        box_cls, title = 'overall-yellow', '🟡 可開新倉（邊際開門：惡化黃）'
+        body = (f"領頭股：{ldr_reason}。壓力否決：未成立。"
+                f"→ 規則允許進場，回到個股觸發（創 63 日新高／合規加碼點）與 R、總曝險；"
+                f"此狀態的歷史期望值低於綠燈，選股與部位宜從嚴。")
+    elif can_enter:
         box_cls, title = 'overall-green', '🟢 可開新倉／可評估加碼'
         body = (f"領頭股：{ldr_reason}。壓力否決：未成立。"
                 f"→ 進場與否回到個股觸發（創 63 日新高／合規加碼點）與 R、總曝險。")
