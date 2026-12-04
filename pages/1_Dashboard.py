@@ -775,8 +775,6 @@ if ldr_status is not None and L is not None:
     else:
         box_cls, title = 'overall-yellow', '🟡 不開新倉 — 領頭股燈號未開門'
         body = f"領頭股：{ldr_reason}。只有綠燈才開新倉，等燈號回綠。"
-    if n_lit >= 1 and not veto_active:
-        body += " 　※ 目前有單一壓力燈亮：屬情境警示，不否決，勿追延伸。"
     st.markdown(f"""
     <div class="{box_cls}" style="margin-bottom:14px">
       <div style="font-size:1.16rem;font-weight:700;color:#e2e8f0">{title}</div>
