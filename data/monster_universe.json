@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-03T22:16:50",
+ "built_at": "2026-12-04T11:39:59",
  "min_cap_b": 1.0,
  "min_52w": 50.0,
  "rows": [
@@ -17,6 +17,11 @@
    "t": "PANW",
    "cap": 379.228,
    "name": "Palo Alto Networks, Inc."
+  },
+  {
+   "t": "INTC",
+   "cap": 335.164,
+   "name": "Intel Corporation"
   },
   {
    "t": "CRWD",
@@ -72,11 +77,6 @@
    "t": "SNDK",
    "cap": 115.106,
    "name": "Sandisk Corporation"
-  },
-  {
-   "t": "ABNB",
-   "cap": 108.714,
-   "name": "Airbnb, Inc."
   },
   {
    "t": "MPC",
@@ -169,6 +169,11 @@
    "name": "Cenovus Energy Inc"
   },
   {
+   "t": "VIK",
+   "cap": 45.393,
+   "name": "Viking Holdings Ltd"
+  },
+  {
    "t": "OKTA",
    "cap": 40.622,
    "name": "Okta, Inc."
@@ -202,6 +207,11 @@
    "t": "UMC",
    "cap": 36.288,
    "name": "United Microelectronics Corpora"
+  },
+  {
+   "t": "ESLT",
+   "cap": 34.436,
+   "name": "Elbit Systems Ltd."
   },
   {
    "t": "ROIV",
@@ -252,6 +262,11 @@
    "t": "VTRS",
    "cap": 22.78,
    "name": "Viatris Inc."
+  },
+  {
+   "t": "SMMT",
+   "cap": 22.649,
+   "name": "Summit Therapeutics Inc."
   },
   {
    "t": "GH",
@@ -454,6 +469,11 @@
    "name": "Central Bancompany, Inc."
   },
   {
+   "t": "QLYS",
+   "cap": 8.507,
+   "name": "Qualys, Inc."
+  },
+  {
    "t": "KNSA",
    "cap": 8.258,
    "name": "Kiniksa Pharmaceuticals Interna"
@@ -542,6 +562,11 @@
    "t": "SLAB",
    "cap": 7.426,
    "name": "Silicon Laboratories, Inc."
+  },
+  {
+   "t": "ELF",
+   "cap": 7.407,
+   "name": "e.l.f. Beauty, Inc."
   },
   {
    "t": "VICR",
@@ -807,11 +832,6 @@
    "t": "CHEF",
    "cap": 4.649,
    "name": "The Chefs' Warehouse, Inc."
-  },
-  {
-   "t": "SYNA",
-   "cap": 4.609,
-   "name": "Synaptics Incorporated"
   },
   {
    "t": "TNGX",
@@ -1114,6 +1134,11 @@
    "name": "Progyny, Inc."
   },
   {
+   "t": "DAC",
+   "cap": 2.683,
+   "name": "Danaos Corporation"
+  },
+  {
    "t": "LIND",
    "cap": 2.653,
    "name": "Lindblad Expeditions Holdings I"
@@ -1204,11 +1229,6 @@
    "name": "Cohu, Inc."
   },
   {
-   "t": "ALMR",
-   "cap": 2.203,
-   "name": "Alamar Biosciences, Inc."
-  },
-  {
    "t": "BHVN",
    "cap": 2.181,
    "name": "Biohaven Ltd."
@@ -1222,11 +1242,6 @@
    "t": "ATEX",
    "cap": 2.155,
    "name": "Anterix Inc."
-  },
-  {
-   "t": "PLGO",
-   "cap": 2.143,
-   "name": "Pelagos Insurance Capital Limit"
   },
   {
    "t": "VSTS",
@@ -1257,6 +1272,11 @@
    "t": "PURR",
    "cap": 2.08,
    "name": "Hyperliquid Strategies Inc"
+  },
+  {
+   "t": "NLST",
+   "cap": 2.08,
+   "name": "Netlist, Inc. Common Stock"
   },
   {
    "t": "XHR",
@@ -1409,6 +1429,11 @@
    "name": "agilon health, inc."
   },
   {
+   "t": "PSNL",
+   "cap": 1.655,
+   "name": "Personalis, Inc."
+  },
+  {
    "t": "BFLY",
    "cap": 1.645,
    "name": "Butterfly Network, Inc."
@@ -1427,6 +1452,11 @@
    "t": "CBRL",
    "cap": 1.621,
    "name": "Cracker Barrel Old Country Stor"
+  },
+  {
+   "t": "NBTX",
+   "cap": 1.62,
+   "name": "Nanobiotix S.A."
   },
   {
    "t": "ANAB",
@@ -1542,6 +1572,11 @@
    "t": "SLN",
    "cap": 1.242,
    "name": "Silence Therapeutics Plc - Amer"
+  },
+  {
+   "t": "SENEB",
+   "cap": 1.226,
+   "name": "Seneca Foods Corp."
   },
   {
    "t": "SENEA",
