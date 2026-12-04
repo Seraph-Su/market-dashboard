@@ -357,7 +357,7 @@ if "SPY" not in PX:
     st.error("抓不到大盤資料（可能被 Yahoo 限流），請稍後重新整理。")
     st.stop()
 # ── 閘門（判定與大盤壓力儀表板完全一致，2026-09-16 同步）──
-#   紅＝2% 緩衝後仍 ≤4 檔站上季線；黃＝無緩衝 ≤4（惡化黃＝10 日均近兩週下滑 ≥0.5 檔，開門；修復黃＝關門）；其餘綠
+#   紅＝2% 緩衝後仍 ≤4 檔站上季線；黃＝無緩衝 ≤4（惡化黃／修復黃 2026-12 起皆關門）；其餘綠
 n_above = n_buf = have = 0
 _above_cols = {}
 for t in top8 + [x for x in TOP8_FALLBACK if x not in top8]:
@@ -390,12 +390,12 @@ else:
 cme10 = float((PX["CME"]["Close"] / PX["SPY"]["Close"]).pct_change(10).iloc[-1] * 100) if "CME" in PX else np.nan
 xl20 = float((PX["XLP"]["Close"] / PX["XLY"]["Close"]).pct_change(20).iloc[-1] * 100) if "XLP" in PX and "XLY" in PX else np.nan
 sig1 = (cme10 >= 5) and (xl20 > 1)
-allow = light in ("綠", "惡化黃") and not sig1
+allow = (light == "綠") and not sig1          # 2026-12 起只有綠燈開門
 asof = PX["SPY"]["Close"].index[-1].date()
 g1, g2, g3, g4 = st.columns(4)
 g1.metric("領頭股燈號", f"{n_above}/{have}", light, delta_color="off",
           help=f"S&P 500 市值前八大：{', '.join(top8)}（與大盤壓力儀表板同一份名單與判定）。"
-               f"紅＝2% 緩衝後仍 ≤4／黃＝無緩衝 ≤4（惡化黃＝10 日均近兩週下滑 ≥0.5 檔，開門；修復黃＝關門）／其餘為綠。"
+               f"紅＝2% 緩衝後仍 ≤4／黃＝無緩衝 ≤4（惡化黃／修復黃 2026-12 起皆關門，只有綠燈開門）／其餘為綠。"
                f"目前：無緩衝 {n_above}/{have}、2% 緩衝 {n_buf}/{have}、方向 {delta10:+.1f}。")
 g2.metric("CME/SPY 10 日", f"{cme10:+.1f}%", "否決燈 · 需雙亮", delta_color="off")
 g3.metric("XLP/XLY 20 日", f"{xl20:+.1f}%", "單燈不否決", delta_color="off")
