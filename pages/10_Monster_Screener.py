@@ -531,14 +531,14 @@ spy, cme, xlp, xly = close_of("SPY"), close_of("CME"), close_of("XLP"), close_of
 cme10 = float((cme / spy).pct_change(10).iloc[-1] * 100) if cme is not None and spy is not None else float("nan")
 xl20 = float((xlp / xly).pct_change(20).iloc[-1] * 100) if xlp is not None and xly is not None else float("nan")
 sig1 = (cme10 >= 5) and (xl20 > 1)
-gate_open = light in ("綠", "惡化黃") and not sig1
+gate_open = (light == "綠") and not sig1          # 2026-12 起只有綠燈開門
 asof = spy.index[-1].date() if spy is not None else "—"
 
 lc = {"綠": "#4ade80", "惡化黃": "#fbbf24", "修復黃": "#fb923c", "紅": "#f87171", "資料不足": "#94a3b8"}[light]
 g1, g2, g3, g4 = st.columns(4)
 g1.metric("領頭股燈號", f"{n_above}/{have}", light, delta_color="off",
           help=f"S&P 500 市值前八大：{', '.join(top8)}（與大盤壓力儀表板同一份名單與判定）。"
-               f"紅＝2% 緩衝後仍 ≤4／黃＝無緩衝 ≤4（惡化黃＝10 日均近兩週下滑 ≥0.5 檔，開門；修復黃＝關門）／其餘為綠。"
+               f"紅＝2% 緩衝後仍 ≤4／黃＝無緩衝 ≤4（惡化黃／修復黃 2026-12 起皆關門，只有綠燈開門）／其餘為綠。"
                f"目前：無緩衝 {n_above}/{have}、2% 緩衝 {n_buf}/{have}、方向 {delta10:+.1f}。")
 g2.metric("CME/SPY 10 日", f"{cme10:+.1f}%", "否決燈 · 需與 XLP/XLY 同亮", delta_color="off")
 g3.metric("XLP/XLY 20 日", f"{xl20:+.1f}%", "單燈亮不否決", delta_color="off")
