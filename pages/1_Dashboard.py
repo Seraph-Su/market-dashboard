@@ -756,11 +756,10 @@ if ldr_status is not None and L is not None:
     if ldr_status == 'green':
         ldr_open, ldr_reason = True,  f"領頭股綠燈（{L['h0']}/{L['n']}）"
     elif ldr_status == 'yellow' and _d10 <= -0.5:
-        ldr_open, ldr_reason = False, ("惡化黃（綠→黃）：2026-12 起改為關門——以結構停損重測，"
-                                        "怪物股在此狀態觸發均 +0.29R，低於穩定綠燈的 +0.39R，"
-                                        "「只有綠燈才開門」的系統回測也較佳（年化 8.82% vs 7.56%、maxDD −37.4% vs −39.1%）")
+        # 2026-12-04 起只有綠燈開門（依據見規則書），讀者頁面不放回測細節
+        ldr_open, ldr_reason = False, "惡化黃（綠→黃）"
     elif ldr_status == 'yellow':
-        ldr_open, ldr_reason = False, "修復黃（紅→黃）：回測 EV ≈ 紅燈，禁區，等真正轉綠"
+        ldr_open, ldr_reason = False, "修復黃（紅→黃）"
     else:
         ldr_open, ldr_reason = False, f"領頭股紅燈（{L['h0']}/{L['n']}）"
 
@@ -775,7 +774,7 @@ if ldr_status is not None and L is not None:
         body = f"AND 組合觸發（{_which}）。持倉交給停損，不預先賣出。領頭股：{ldr_reason}。"
     else:
         box_cls, title = 'overall-yellow', '🟡 不開新倉 — 領頭股燈號未開門'
-        body = f"{ldr_reason}。壓力否決未成立，但領頭股燈號不是綠燈（2026-12 起只有綠燈才開門）。等燈號回綠——紅燈結束後剛轉綠的 20 日內，歷史上是兩個引擎表現最好的進場期。"
+        body = f"領頭股：{ldr_reason}。只有綠燈才開新倉，等燈號回綠。"
     if n_lit >= 1 and not veto_active:
         body += " 　※ 目前有單一壓力燈亮：屬情境警示，不否決，勿追延伸。"
     st.markdown(f"""
