@@ -23,7 +23,6 @@ with c1:
                             desc="領頭股燈號＋壓力否決（CME/SPY 與 XLP/XLY 雙亮才擋）。"
                                  "只有綠燈且否決未成立才開新倉；黃燈、紅燈或否決成立 → 名單只看不做。"), unsafe_allow_html=True)
     st.page_link("pages/1_Dashboard.py", label="大盤壓力儀表板", icon="📊")
-    st.page_link("pages/6_WinRate_Matrix.py", label="四大指數勝率矩陣", icon="🎯")
 with c2:
     st.markdown(CARD.format(step="STEP ②　選股", title="🦖 今天有沒有 🔔 觸發？",
                             desc="怪物股：半年 >150% 創 63 日新高。修復股：年線下站回多頭排列的產業龍頭。"
