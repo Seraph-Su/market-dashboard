@@ -1,216 +1,221 @@
 {
- "built_at": "2026-12-04T11:39:59",
+ "built_at": "2026-12-05T04:42:07",
  "min_cap_b": 1.0,
  "min_52w": 50.0,
  "rows": [
   {
    "t": "MU",
-   "cap": 863.798,
+   "cap": 825.188,
    "name": "Micron Technology, Inc."
   },
   {
    "t": "AMD",
-   "cap": 811.694,
+   "cap": 746.666,
    "name": "Advanced Micro Devices, Inc."
   },
   {
    "t": "PANW",
-   "cap": 379.228,
+   "cap": 383.087,
    "name": "Palo Alto Networks, Inc."
   },
   {
    "t": "INTC",
-   "cap": 335.164,
+   "cap": 310.981,
    "name": "Intel Corporation"
   },
   {
    "t": "CRWD",
-   "cap": 279.931,
+   "cap": 275.489,
    "name": "CrowdStrike Holdings, Inc."
   },
   {
    "t": "TXN",
-   "cap": 269.224,
+   "cap": 257.857,
    "name": "Texas Instruments Incorporated"
   },
   {
    "t": "ANET",
-   "cap": 254.133,
+   "cap": 247.69,
    "name": "Arista Networks, Inc."
   },
   {
    "t": "DELL",
-   "cap": 239.18,
+   "cap": 225.822,
    "name": "Dell Technologies Inc."
   },
   {
-   "t": "COP",
-   "cap": 162.583,
-   "name": "ConocoPhillips"
-  },
-  {
-   "t": "MRVL",
-   "cap": 145.301,
-   "name": "Marvell Technology, Inc."
-  },
-  {
    "t": "NET",
-   "cap": 133.913,
+   "cap": 137.626,
    "name": "Cloudflare, Inc."
   },
   {
+   "t": "MRVL",
+   "cap": 136.716,
+   "name": "Marvell Technology, Inc."
+  },
+  {
+   "t": "FTNT",
+   "cap": 130.962,
+   "name": "Fortinet, Inc."
+  },
+  {
    "t": "STX",
-   "cap": 133.533,
+   "cap": 124.679,
    "name": "Seagate Technology Holdings PLC"
   },
   {
    "t": "WDC",
-   "cap": 123.444,
+   "cap": 118.151,
    "name": "Western Digital Corporation"
   },
   {
-   "t": "FTNT",
-   "cap": 120.919,
-   "name": "Fortinet, Inc."
-  },
-  {
    "t": "SNDK",
-   "cap": 115.106,
+   "cap": 116.632,
    "name": "Sandisk Corporation"
   },
   {
+   "t": "MRNA",
+   "cap": 102.507,
+   "name": "Moderna, Inc."
+  },
+  {
    "t": "MPC",
-   "cap": 102.318,
+   "cap": 102.435,
    "name": "Marathon Petroleum Corporation"
   },
   {
    "t": "VLO",
-   "cap": 99.523,
+   "cap": 99.389,
    "name": "Valero Energy Corporation"
   },
   {
-   "t": "MRNA",
-   "cap": 99.521,
-   "name": "Moderna, Inc."
-  },
-  {
    "t": "PSX",
-   "cap": 97.998,
+   "cap": 98.232,
    "name": "Phillips 66"
   },
   {
    "t": "EQNR",
-   "cap": 94.079,
+   "cap": 93.772,
    "name": "Equinor ASA"
   },
   {
    "t": "MSI",
-   "cap": 93.524,
+   "cap": 93.739,
    "name": "Motorola Solutions, Inc."
   },
   {
    "t": "TGT",
-   "cap": 79.66,
+   "cap": 80.063,
    "name": "Target Corporation"
   },
   {
-   "t": "ASX",
-   "cap": 78.788,
-   "name": "ASE Technology Holding Co., Ltd"
-  },
-  {
    "t": "SU",
-   "cap": 78.088,
+   "cap": 78.134,
    "name": "Suncor Energy  Inc."
   },
   {
+   "t": "ASX",
+   "cap": 75.433,
+   "name": "ASE Technology Holding Co., Ltd"
+  },
+  {
    "t": "TAK",
-   "cap": 72.364,
+   "cap": 73.866,
    "name": "Takeda Pharmaceutical Company L"
   },
   {
-   "t": "BE",
-   "cap": 67.167,
-   "name": "Bloom Energy Corporation"
-  },
-  {
-   "t": "LNG",
-   "cap": 66.062,
-   "name": "Cheniere Energy, Inc."
-  },
-  {
    "t": "TRGP",
-   "cap": 65.004,
+   "cap": 66.932,
    "name": "Targa Resources, Inc."
   },
   {
-   "t": "HPE",
-   "cap": 63.181,
-   "name": "Hewlett Packard Enterprise Comp"
+   "t": "LNG",
+   "cap": 66.287,
+   "name": "Cheniere Energy, Inc."
+  },
+  {
+   "t": "MPWR",
+   "cap": 65.336,
+   "name": "Monolithic Power Systems, Inc."
+  },
+  {
+   "t": "BE",
+   "cap": 63.717,
+   "name": "Bloom Energy Corporation"
   },
   {
    "t": "NUE",
-   "cap": 59.138,
+   "cap": 61.671,
    "name": "Nucor Corporation"
   },
   {
+   "t": "HPE",
+   "cap": 60.826,
+   "name": "Hewlett Packard Enterprise Comp"
+  },
+  {
    "t": "LITE",
-   "cap": 55.557,
+   "cap": 52.404,
    "name": "Lumentum Holdings Inc."
   },
   {
-   "t": "HUM",
-   "cap": 51.855,
-   "name": "Humana Inc."
-  },
-  {
    "t": "CVE",
-   "cap": 51.364,
+   "cap": 52.081,
    "name": "Cenovus Energy Inc"
   },
   {
+   "t": "HUM",
+   "cap": 51.598,
+   "name": "Humana Inc."
+  },
+  {
    "t": "VIK",
-   "cap": 45.393,
+   "cap": 45.025,
    "name": "Viking Holdings Ltd"
   },
   {
-   "t": "OKTA",
-   "cap": 40.622,
-   "name": "Okta, Inc."
+   "t": "BIIB",
+   "cap": 44.574,
+   "name": "Biogen Inc."
   },
   {
    "t": "RVMD",
-   "cap": 40.323,
+   "cap": 40.516,
    "name": "Revolution Medicines, Inc."
   },
   {
+   "t": "OKTA",
+   "cap": 39.964,
+   "name": "Okta, Inc."
+  },
+  {
    "t": "STM",
-   "cap": 39.985,
+   "cap": 37.942,
    "name": "STMicroelectronics N.V."
   },
   {
    "t": "P",
-   "cap": 39.761,
+   "cap": 37.458,
    "name": "Everpure, Inc."
   },
   {
-   "t": "GMAB",
-   "cap": 37.033,
-   "name": "Genmab A/S"
-  },
-  {
    "t": "SN",
-   "cap": 36.354,
+   "cap": 37.019,
    "name": "SharkNinja, Inc."
   },
   {
+   "t": "GMAB",
+   "cap": 35.136,
+   "name": "Genmab A/S"
+  },
+  {
    "t": "UMC",
-   "cap": 36.288,
+   "cap": 34.708,
    "name": "United Microelectronics Corpora"
   },
   {
    "t": "ESLT",
-   "cap": 34.436,
+   "cap": 34.401,
    "name": "Elbit Systems Ltd."
   },
   {
@@ -219,179 +224,209 @@
    "name": "Roivant Sciences Ltd."
   },
   {
-   "t": "ILMN",
-   "cap": 32.915,
-   "name": "Illumina, Inc."
-  },
-  {
    "t": "RPRX",
-   "cap": 41.572,
+   "cap": 41.836,
    "name": "Royalty Pharma plc"
   },
   {
    "t": "CNC",
-   "cap": 32.135,
+   "cap": 32.313,
    "name": "Centene Corporation"
   },
   {
+   "t": "ILMN",
+   "cap": 31.865,
+   "name": "Illumina, Inc."
+  },
+  {
    "t": "VG",
-   "cap": 31.748,
+   "cap": 30.816,
    "name": "Venture Global, Inc."
   },
   {
    "t": "TWLO",
-   "cap": 29.752,
+   "cap": 29.203,
    "name": "Twilio Inc."
   },
   {
-   "t": "CPAY",
-   "cap": 29.654,
-   "name": "Corpay, Inc."
-  },
-  {
    "t": "ATI",
-   "cap": 27.402,
+   "cap": 27.476,
    "name": "ATI Inc."
   },
   {
+   "t": "USFD",
+   "cap": 24.509,
+   "name": "US Foods Holding Corp."
+  },
+  {
    "t": "ENTG",
-   "cap": 26.095,
+   "cap": 24.349,
    "name": "Entegris, Inc."
   },
   {
    "t": "VTRS",
-   "cap": 22.78,
+   "cap": 23.456,
    "name": "Viatris Inc."
   },
   {
    "t": "SMMT",
-   "cap": 22.649,
+   "cap": 23.233,
    "name": "Summit Therapeutics Inc."
   },
   {
+   "t": "FFIV",
+   "cap": 22.541,
+   "name": "F5, Inc."
+  },
+  {
    "t": "GH",
-   "cap": 22.605,
+   "cap": 22.236,
    "name": "Guardant Health, Inc."
   },
   {
    "t": "LSCC",
-   "cap": 20.476,
+   "cap": 20.485,
    "name": "Lattice Semiconductor Corporati"
   },
   {
    "t": "SNX",
-   "cap": 19.356,
+   "cap": 18.421,
    "name": "TD SYNNEX Corporation"
   },
   {
-   "t": "PR",
-   "cap": 18.318,
-   "name": "Permian Resources Corporation"
-  },
-  {
-   "t": "KYMR",
-   "cap": 17.65,
-   "name": "Kymera Therapeutics, Inc."
-  },
-  {
    "t": "CF",
-   "cap": 17.589,
+   "cap": 17.6,
    "name": "CF Industries Holdings, Inc."
   },
   {
    "t": "RVTY",
-   "cap": 17.4,
+   "cap": 17.586,
    "name": "Revvity, Inc."
   },
   {
    "t": "CRL",
-   "cap": 17.228,
+   "cap": 17.418,
    "name": "Charles River Laboratories Inte"
   },
   {
    "t": "EXEL",
-   "cap": 16.788,
+   "cap": 17.159,
    "name": "Exelixis, Inc."
   },
   {
-   "t": "OVV",
-   "cap": 16.751,
-   "name": "Ovintiv Inc. (DE)"
+   "t": "KYMR",
+   "cap": 17.019,
+   "name": "Kymera Therapeutics, Inc."
   },
   {
    "t": "JAZZ",
-   "cap": 16.6,
+   "cap": 16.59,
    "name": "Jazz Pharmaceuticals plc"
   },
   {
    "t": "SWK",
-   "cap": 16.261,
+   "cap": 16.294,
    "name": "Stanley Black & Decker, Inc."
   },
   {
    "t": "ARMK",
-   "cap": 15.982,
+   "cap": 15.94,
    "name": "Aramark"
   },
   {
    "t": "GKOS",
-   "cap": 15.616,
+   "cap": 15.768,
    "name": "Glaukos Corporation"
   },
   {
    "t": "DINO",
-   "cap": 15.47,
+   "cap": 15.454,
    "name": "HF Sinclair Corporation"
   },
   {
+   "t": "NTSK",
+   "cap": 15.376,
+   "name": "Netskope, Inc."
+  },
+  {
    "t": "APA",
-   "cap": 15.176,
+   "cap": 15.23,
    "name": "APA Corporation"
   },
   {
    "t": "FROG",
-   "cap": 14.848,
+   "cap": 14.967,
    "name": "JFrog Ltd."
   },
   {
-   "t": "TIGO",
-   "cap": 13.454,
-   "name": "Millicom International Cellular"
+   "t": "PS",
+   "cap": 14.496,
+   "name": "Pershing Square Inc."
   },
   {
    "t": "BTSG",
-   "cap": 13.408,
+   "cap": 13.905,
    "name": "BrightSpring Health Services, I"
   },
   {
+   "t": "TIGO",
+   "cap": 13.524,
+   "name": "Millicom International Cellular"
+  },
+  {
+   "t": "PAYC",
+   "cap": 11.559,
+   "name": "Paycom Software, Inc."
+  },
+  {
    "t": "R",
-   "cap": 11.547,
+   "cap": 11.526,
    "name": "Ryder System, Inc."
   },
   {
+   "t": "SOLS",
+   "cap": 11.409,
+   "name": "Solstice Advanced Materials Inc"
+  },
+  {
    "t": "SIRI",
-   "cap": 11.229,
+   "cap": 11.306,
    "name": "SiriusXM Holdings Inc."
   },
   {
-   "t": "LTH",
-   "cap": 11.145,
-   "name": "Life Time Group Holdings, Inc."
-  },
-  {
    "t": "HALO",
-   "cap": 11.074,
+   "cap": 11.294,
    "name": "Halozyme Therapeutics, Inc."
   },
   {
-   "t": "ENLT",
-   "cap": 10.917,
-   "name": "Enlight Renewable Energy Ltd."
+   "t": "LTH",
+   "cap": 11.131,
+   "name": "Life Time Group Holdings, Inc."
+  },
+  {
+   "t": "S",
+   "cap": 11.099,
+   "name": "SentinelOne, Inc."
   },
   {
    "t": "PRAX",
-   "cap": 10.821,
+   "cap": 10.969,
    "name": "Praxis Precision Medicines, Inc"
+  },
+  {
+   "t": "ENLT",
+   "cap": 10.84,
+   "name": "Enlight Renewable Energy Ltd."
+  },
+  {
+   "t": "FRO",
+   "cap": 10.757,
+   "name": "Frontline Plc"
+  },
+  {
+   "t": "KRYS",
+   "cap": 10.733,
+   "name": "Krystal Biotech, Inc."
   },
   {
    "t": "TGTX",
@@ -399,1034 +434,1054 @@
    "name": "TG Therapeutics, Inc."
   },
   {
-   "t": "KRYS",
-   "cap": 10.608,
-   "name": "Krystal Biotech, Inc."
-  },
-  {
-   "t": "FRO",
-   "cap": 10.441,
-   "name": "Frontline Plc"
-  },
-  {
-   "t": "VSAT",
-   "cap": 10.435,
-   "name": "ViaSat, Inc."
-  },
-  {
    "t": "LFUS",
-   "cap": 10.272,
+   "cap": 9.937,
    "name": "Littelfuse, Inc."
   },
   {
+   "t": "VSAT",
+   "cap": 9.937,
+   "name": "ViaSat, Inc."
+  },
+  {
    "t": "SYRE",
-   "cap": 9.839,
+   "cap": 9.825,
    "name": "Spyre Therapeutics, Inc."
   },
   {
-   "t": "DOCN",
-   "cap": 9.834,
-   "name": "DigitalOcean Holdings, Inc."
+   "t": "RHP",
+   "cap": 9.728,
+   "name": "Ryman Hospitality Properties, I"
   },
   {
    "t": "HNGE",
-   "cap": 9.52,
+   "cap": 9.649,
    "name": "Hinge Health, Inc."
   },
   {
    "t": "PTGX",
-   "cap": 9.339,
+   "cap": 9.544,
    "name": "Protagonist Therapeutics, Inc."
   },
   {
-   "t": "ZETA",
-   "cap": 9.271,
-   "name": "Zeta Global Holdings Corp."
-  },
-  {
-   "t": "ARW",
-   "cap": 9.262,
-   "name": "Arrow Electronics, Inc."
-  },
-  {
-   "t": "S",
-   "cap": 9.251,
-   "name": "SentinelOne, Inc."
+   "t": "DOCN",
+   "cap": 9.544,
+   "name": "DigitalOcean Holdings, Inc."
   },
   {
    "t": "EAT",
-   "cap": 8.878,
+   "cap": 9.231,
    "name": "Brinker International, Inc."
   },
   {
+   "t": "ARW",
+   "cap": 9.132,
+   "name": "Arrow Electronics, Inc."
+  },
+  {
+   "t": "ZETA",
+   "cap": 9.079,
+   "name": "Zeta Global Holdings Corp."
+  },
+  {
    "t": "ALKS",
-   "cap": 8.847,
+   "cap": 8.932,
    "name": "Alkermes plc"
   },
   {
    "t": "CBC",
-   "cap": 8.654,
+   "cap": 8.793,
    "name": "Central Bancompany, Inc."
   },
   {
-   "t": "QLYS",
-   "cap": 8.507,
-   "name": "Qualys, Inc."
-  },
-  {
    "t": "KNSA",
-   "cap": 8.258,
+   "cap": 8.557,
    "name": "Kiniksa Pharmaceuticals Interna"
   },
   {
-   "t": "AMRX",
-   "cap": 8.174,
-   "name": "Amneal Pharmaceuticals, Inc."
-  },
-  {
-   "t": "VCTR",
-   "cap": 8.171,
-   "name": "Victory Capital Holdings, Inc. "
+   "t": "QLYS",
+   "cap": 8.511,
+   "name": "Qualys, Inc."
   },
   {
    "t": "TBBB",
-   "cap": 8.139,
+   "cap": 8.12,
    "name": "BBB Foods Inc."
   },
   {
-   "t": "VIAV",
-   "cap": 8.12,
-   "name": "Viavi Solutions Inc."
-  },
-  {
-   "t": "IMVT",
-   "cap": 8.079,
-   "name": "Immunovant, Inc."
-  },
-  {
-   "t": "TWST",
-   "cap": 8.057,
-   "name": "Twist Bioscience Corporation"
-  },
-  {
-   "t": "KOD",
-   "cap": 7.92,
-   "name": "Kodiak Sciences Inc"
-  },
-  {
-   "t": "SSL",
-   "cap": 7.878,
-   "name": "Sasol Ltd."
-  },
-  {
-   "t": "NAVN",
-   "cap": 7.859,
-   "name": "Navan, Inc."
+   "t": "AMRX",
+   "cap": 8.01,
+   "name": "Amneal Pharmaceuticals, Inc."
   },
   {
    "t": "TXG",
-   "cap": 7.851,
+   "cap": 7.996,
    "name": "10x Genomics, Inc."
   },
   {
-   "t": "MSGK",
-   "cap": 7.722,
-   "name": "MSG Knickerbockers Corp."
+   "t": "OSCR",
+   "cap": 7.982,
+   "name": "Oscar Health, Inc."
   },
   {
-   "t": "HUT",
-   "cap": 7.712,
-   "name": "Hut 8 Corp."
+   "t": "VCTR",
+   "cap": 7.966,
+   "name": "Victory Capital Holdings, Inc. "
   },
   {
-   "t": "CGON",
-   "cap": 7.654,
-   "name": "CG Oncology, Inc."
+   "t": "SSL",
+   "cap": 7.949,
+   "name": "Sasol Ltd."
+  },
+  {
+   "t": "PACS",
+   "cap": 7.903,
+   "name": "PACS Group, Inc."
   },
   {
    "t": "ANF",
-   "cap": 7.556,
+   "cap": 7.815,
    "name": "Abercrombie & Fitch Company"
   },
   {
-   "t": "CROX",
-   "cap": 7.527,
-   "name": "Crocs, Inc."
+   "t": "IMVT",
+   "cap": 7.804,
+   "name": "Immunovant, Inc."
+  },
+  {
+   "t": "KOD",
+   "cap": 7.784,
+   "name": "Kodiak Sciences Inc"
+  },
+  {
+   "t": "MSGK",
+   "cap": 7.78,
+   "name": "MSG Knickerbockers Corp."
+  },
+  {
+   "t": "NAVN",
+   "cap": 7.742,
+   "name": "Navan, Inc."
+  },
+  {
+   "t": "VIAV",
+   "cap": 7.611,
+   "name": "Viavi Solutions Inc."
+  },
+  {
+   "t": "CGON",
+   "cap": 7.576,
+   "name": "CG Oncology, Inc."
   },
   {
    "t": "PBF",
-   "cap": 7.426,
+   "cap": 7.515,
    "name": "PBF Energy Inc."
   },
   {
+   "t": "TWST",
+   "cap": 7.505,
+   "name": "Twist Bioscience Corporation"
+  },
+  {
    "t": "SLAB",
-   "cap": 7.426,
+   "cap": 7.413,
    "name": "Silicon Laboratories, Inc."
   },
   {
+   "t": "CROX",
+   "cap": 7.366,
+   "name": "Crocs, Inc."
+  },
+  {
    "t": "ELF",
-   "cap": 7.407,
+   "cap": 7.314,
    "name": "e.l.f. Beauty, Inc."
   },
   {
-   "t": "VICR",
-   "cap": 7.245,
-   "name": "Vicor Corporation"
-  },
-  {
    "t": "ORKA",
-   "cap": 7.106,
+   "cap": 7.127,
    "name": "Oruka Therapeutics, Inc."
   },
   {
-   "t": "ETSY",
-   "cap": 7.079,
-   "name": "Etsy, Inc."
+   "t": "SAIC",
+   "cap": 7.121,
+   "name": "Science Applications Internatio"
   },
   {
    "t": "MIRM",
-   "cap": 6.914,
+   "cap": 7.11,
    "name": "Mirum Pharmaceuticals, Inc."
   },
   {
-   "t": "SM",
-   "cap": 6.872,
-   "name": "SM Energy Company"
+   "t": "HUT",
+   "cap": 7.098,
+   "name": "Hut 8 Corp."
   },
   {
-   "t": "RUSHB",
-   "cap": 6.777,
-   "name": "Rush Enterprises, Inc."
-  },
-  {
-   "t": "LNTH",
-   "cap": 6.693,
-   "name": "Lantheus Holdings, Inc."
-  },
-  {
-   "t": "POWL",
-   "cap": 6.677,
-   "name": "Powell Industries, Inc."
+   "t": "ETSY",
+   "cap": 6.964,
+   "name": "Etsy, Inc."
   },
   {
    "t": "BOX",
-   "cap": 6.587,
+   "cap": 6.929,
    "name": "Box, Inc."
   },
   {
-   "t": "XMTR",
-   "cap": 6.583,
-   "name": "Xometry, Inc."
+   "t": "RUSHB",
+   "cap": 6.716,
+   "name": "Rush Enterprises, Inc."
   },
   {
    "t": "ERAS",
-   "cap": 6.566,
+   "cap": 6.703,
    "name": "Erasca, Inc."
   },
   {
-   "t": "AVT",
-   "cap": 6.454,
-   "name": "Avnet, Inc."
+   "t": "LNTH",
+   "cap": 6.688,
+   "name": "Lantheus Holdings, Inc."
+  },
+  {
+   "t": "XMTR",
+   "cap": 6.611,
+   "name": "Xometry, Inc."
+  },
+  {
+   "t": "VICR",
+   "cap": 6.495,
+   "name": "Vicor Corporation"
   },
   {
    "t": "FTDR",
-   "cap": 6.436,
+   "cap": 6.459,
    "name": "frontdoor, inc."
   },
   {
-   "t": "MAAS",
-   "cap": 6.399,
-   "name": "Maase Inc."
+   "t": "AVT",
+   "cap": 6.33,
+   "name": "Avnet, Inc."
   },
   {
    "t": "BB",
-   "cap": 6.358,
+   "cap": 6.293,
    "name": "BlackBerry Limited"
   },
   {
-   "t": "LGND",
-   "cap": 6.184,
-   "name": "Ligand Pharmaceuticals Incorpor"
+   "t": "FORM",
+   "cap": 6.246,
+   "name": "FormFactor, Inc."
   },
   {
    "t": "RNG",
-   "cap": 6.167,
+   "cap": 6.241,
    "name": "Ringcentral, Inc."
   },
   {
-   "t": "AUGO",
-   "cap": 5.991,
-   "name": "Aura Minerals Inc."
+   "t": "MAAS",
+   "cap": 6.235,
+   "name": "Maase Inc."
   },
   {
-   "t": "IBRX",
-   "cap": 5.936,
-   "name": "ImmunityBio, Inc."
+   "t": "POWL",
+   "cap": 6.156,
+   "name": "Powell Industries, Inc."
+  },
+  {
+   "t": "LGND",
+   "cap": 6.109,
+   "name": "Ligand Pharmaceuticals Incorpor"
   },
   {
    "t": "MATX",
-   "cap": 5.924,
+   "cap": 6.058,
    "name": "Matson, Inc."
   },
   {
+   "t": "AUGO",
+   "cap": 6.001,
+   "name": "Aura Minerals Inc."
+  },
+  {
    "t": "TENB",
-   "cap": 5.849,
+   "cap": 5.864,
    "name": "Tenable Holdings, Inc."
   },
   {
    "t": "VRNS",
-   "cap": 5.767,
+   "cap": 5.74,
    "name": "Varonis Systems, Inc."
   },
   {
+   "t": "IBRX",
+   "cap": 5.723,
+   "name": "ImmunityBio, Inc."
+  },
+  {
    "t": "MANE",
-   "cap": 5.744,
+   "cap": 5.696,
    "name": "Veradermics, Incorporated"
   },
   {
-   "t": "SIMO",
-   "cap": 5.691,
-   "name": "Silicon Motion Technology Corpo"
-  },
-  {
-   "t": "VEON",
-   "cap": 5.621,
-   "name": "VEON Ltd."
-  },
-  {
-   "t": "VSXY",
-   "cap": 5.524,
-   "name": "Victorias Secret & Co."
-  },
-  {
-   "t": "TVTX",
-   "cap": 5.5,
-   "name": "Travere Therapeutics, Inc."
-  },
-  {
-   "t": "LQDA",
-   "cap": 5.488,
-   "name": "Liquidia Corporation"
-  },
-  {
-   "t": "TREX",
-   "cap": 5.405,
-   "name": "Trex Company, Inc."
-  },
-  {
    "t": "YOU",
-   "cap": 8.185,
+   "cap": 8.521,
    "name": "Clear Secure, Inc."
   },
   {
    "t": "CON",
-   "cap": 5.391,
+   "cap": 5.592,
    "name": "Concentra Group Holdings Parent"
   },
   {
+   "t": "LQDA",
+   "cap": 5.537,
+   "name": "Liquidia Corporation"
+  },
+  {
    "t": "CMBT",
-   "cap": 5.383,
+   "cap": 5.481,
    "name": "CMB.TECH NV"
   },
   {
-   "t": "LIVN",
-   "cap": 5.348,
-   "name": "LivaNova PLC"
-  },
-  {
-   "t": "CAKE",
-   "cap": 5.329,
-   "name": "The Cheesecake Factory Incorpor"
-  },
-  {
-   "t": "EWTX",
-   "cap": 5.324,
-   "name": "Edgewise Therapeutics, Inc."
-  },
-  {
-   "t": "INSW",
-   "cap": 5.314,
-   "name": "International Seaways, Inc."
-  },
-  {
-   "t": "BRZE",
-   "cap": 5.306,
-   "name": "Braze, Inc."
-  },
-  {
-   "t": "SEZL",
-   "cap": 5.293,
-   "name": "Sezzle Inc."
-  },
-  {
-   "t": "VIRT",
-   "cap": 12.918,
-   "name": "Virtu Financial, Inc."
-  },
-  {
    "t": "LFST",
-   "cap": 5.225,
+   "cap": 5.471,
    "name": "LifeStance Health Group, Inc."
   },
   {
-   "t": "MEOH",
-   "cap": 5.117,
-   "name": "Methanex Corporation"
+   "t": "TVTX",
+   "cap": 5.464,
+   "name": "Travere Therapeutics, Inc."
   },
   {
-   "t": "ADPT",
-   "cap": 5.044,
-   "name": "Adaptive Biotechnologies Corpor"
+   "t": "TREX",
+   "cap": 5.418,
+   "name": "Trex Company, Inc."
+  },
+  {
+   "t": "INSW",
+   "cap": 5.412,
+   "name": "International Seaways, Inc."
+  },
+  {
+   "t": "CAKE",
+   "cap": 5.411,
+   "name": "The Cheesecake Factory Incorpor"
+  },
+  {
+   "t": "LIVN",
+   "cap": 5.404,
+   "name": "LivaNova PLC"
+  },
+  {
+   "t": "VIRT",
+   "cap": 13.217,
+   "name": "Virtu Financial, Inc."
+  },
+  {
+   "t": "SIMO",
+   "cap": 5.359,
+   "name": "Silicon Motion Technology Corpo"
+  },
+  {
+   "t": "BRZE",
+   "cap": 5.304,
+   "name": "Braze, Inc."
+  },
+  {
+   "t": "VEON",
+   "cap": 5.298,
+   "name": "VEON Ltd."
+  },
+  {
+   "t": "EWTX",
+   "cap": 5.295,
+   "name": "Edgewise Therapeutics, Inc."
   },
   {
    "t": "RELY",
-   "cap": 4.989,
+   "cap": 5.173,
    "name": "Remitly Global, Inc."
   },
   {
+   "t": "MEOH",
+   "cap": 5.155,
+   "name": "Methanex Corporation"
+  },
+  {
+   "t": "SEZL",
+   "cap": 5.097,
+   "name": "Sezzle Inc."
+  },
+  {
    "t": "SPHR",
-   "cap": 4.933,
+   "cap": 5.082,
    "name": "Sphere Entertainment Co."
   },
   {
-   "t": "IRDM",
-   "cap": 4.933,
-   "name": "Iridium Communications Inc"
-  },
-  {
-   "t": "DNTH",
-   "cap": 4.923,
-   "name": "Dianthus Therapeutics, Inc."
-  },
-  {
-   "t": "RXO",
-   "cap": 4.884,
-   "name": "RXO, Inc."
+   "t": "ADPT",
+   "cap": 5.02,
+   "name": "Adaptive Biotechnologies Corpor"
   },
   {
    "t": "KNTK",
-   "cap": 10.017,
+   "cap": 10.177,
    "name": "Kinetik Holdings Inc."
   },
   {
-   "t": "HAFN",
-   "cap": 4.77,
-   "name": "Hafnia Limited"
-  },
-  {
    "t": "NSIT",
-   "cap": 4.759,
+   "cap": 4.912,
    "name": "Insight Enterprises, Inc."
   },
   {
-   "t": "APLE",
-   "cap": 4.746,
-   "name": "Apple Hospitality REIT, Inc."
-  },
-  {
-   "t": "MXL",
-   "cap": 4.666,
-   "name": "MaxLinear, Inc"
-  },
-  {
-   "t": "CHEF",
-   "cap": 4.649,
-   "name": "The Chefs' Warehouse, Inc."
-  },
-  {
-   "t": "TNGX",
-   "cap": 4.591,
-   "name": "Tango Therapeutics, Inc."
-  },
-  {
    "t": "DFTX",
-   "cap": 4.589,
+   "cap": 4.902,
    "name": "Definium Therapeutics, Inc."
   },
   {
+   "t": "RXO",
+   "cap": 4.873,
+   "name": "RXO, Inc."
+  },
+  {
+   "t": "DNTH",
+   "cap": 4.863,
+   "name": "Dianthus Therapeutics, Inc."
+  },
+  {
+   "t": "IRDM",
+   "cap": 4.845,
+   "name": "Iridium Communications Inc"
+  },
+  {
+   "t": "APLE",
+   "cap": 4.753,
+   "name": "Apple Hospitality REIT, Inc."
+  },
+  {
+   "t": "TNGX",
+   "cap": 4.723,
+   "name": "Tango Therapeutics, Inc."
+  },
+  {
+   "t": "CHEF",
+   "cap": 4.705,
+   "name": "The Chefs' Warehouse, Inc."
+  },
+  {
    "t": "MRX",
-   "cap": 4.576,
+   "cap": 4.533,
    "name": "Marex Group Limited"
   },
   {
-   "t": "GEO",
-   "cap": 4.565,
-   "name": "Geo Group Inc (The) REIT"
-  },
-  {
-   "t": "MTRN",
-   "cap": 4.538,
-   "name": "Materion Corporation"
-  },
-  {
    "t": "IPAR",
-   "cap": 4.535,
+   "cap": 4.519,
    "name": "Interparfums, Inc."
   },
   {
-   "t": "CDNA",
-   "cap": 4.451,
-   "name": "CareDx, Inc."
+   "t": "GEO",
+   "cap": 4.508,
+   "name": "Geo Group Inc (The) REIT"
   },
   {
    "t": "CNK",
-   "cap": 4.444,
+   "cap": 4.493,
    "name": "Cinemark Holdings Inc Cinemark "
   },
   {
    "t": "RLAY",
-   "cap": 4.43,
+   "cap": 4.39,
    "name": "Relay Therapeutics, Inc."
   },
   {
-   "t": "AMLX",
-   "cap": 4.245,
-   "name": "Amylyx Pharmaceuticals, Inc."
+   "t": "CDNA",
+   "cap": 4.374,
+   "name": "CareDx, Inc."
   },
   {
-   "t": "LION",
-   "cap": 4.179,
-   "name": "Lionsgate Studios Corp"
+   "t": "MTRN",
+   "cap": 4.369,
+   "name": "Materion Corporation"
+  },
+  {
+   "t": "AVNT",
+   "cap": 4.317,
+   "name": "Avient Corporation"
+  },
+  {
+   "t": "MXL",
+   "cap": 4.222,
+   "name": "MaxLinear, Inc"
   },
   {
    "t": "PTEN",
-   "cap": 4.174,
+   "cap": 4.215,
    "name": "Patterson-UTI Energy, Inc."
   },
   {
-   "t": "PTRN",
-   "cap": 4.119,
-   "name": "Pattern Group Inc. - Series A"
-  },
-  {
-   "t": "DIOD",
-   "cap": 4.048,
-   "name": "Diodes Incorporated"
+   "t": "AMLX",
+   "cap": 4.183,
+   "name": "Amylyx Pharmaceuticals, Inc."
   },
   {
    "t": "MGNI",
-   "cap": 4.04,
+   "cap": 4.143,
    "name": "Magnite, Inc."
   },
   {
-   "t": "VSH",
-   "cap": 3.999,
-   "name": "Vishay Intertechnology, Inc."
-  },
-  {
-   "t": "AAOI",
-   "cap": 3.969,
-   "name": "Applied Optoelectronics, Inc."
+   "t": "LION",
+   "cap": 4.119,
+   "name": "Lionsgate Studios Corp"
   },
   {
    "t": "ABCL",
-   "cap": 3.962,
+   "cap": 4.073,
    "name": "AbCellera Biologics Inc."
   },
   {
-   "t": "HTFL",
-   "cap": 3.955,
-   "name": "Heartflow, Inc."
-  },
-  {
-   "t": "ELVN",
-   "cap": 3.937,
-   "name": "Enliven Therapeutics, Inc."
+   "t": "PTRN",
+   "cap": 4.016,
+   "name": "Pattern Group Inc. - Series A"
   },
   {
    "t": "MSGE",
-   "cap": 3.891,
+   "cap": 4.009,
    "name": "Madison Square Garden Entertain"
   },
   {
-   "t": "VAC",
-   "cap": 3.842,
-   "name": "Marriott Vacations Worldwide Co"
+   "t": "CGAU",
+   "cap": 3.976,
+   "name": "Centerra Gold Inc."
   },
   {
-   "t": "SLS",
-   "cap": 3.834,
-   "name": "SELLAS Life Sciences Group, Inc"
+   "t": "ELVN",
+   "cap": 3.961,
+   "name": "Enliven Therapeutics, Inc."
   },
   {
    "t": "FA",
-   "cap": 3.792,
+   "cap": 3.955,
    "name": "First Advantage Corporation"
   },
   {
+   "t": "HTFL",
+   "cap": 3.937,
+   "name": "Heartflow, Inc."
+  },
+  {
+   "t": "SLS",
+   "cap": 3.926,
+   "name": "SELLAS Life Sciences Group, Inc"
+  },
+  {
+   "t": "DIOD",
+   "cap": 3.847,
+   "name": "Diodes Incorporated"
+  },
+  {
+   "t": "VAC",
+   "cap": 3.803,
+   "name": "Marriott Vacations Worldwide Co"
+  },
+  {
+   "t": "VSH",
+   "cap": 3.786,
+   "name": "Vishay Intertechnology, Inc."
+  },
+  {
    "t": "AXGN",
-   "cap": 3.767,
+   "cap": 3.779,
    "name": "AxoGen, Inc."
   },
   {
    "t": "ZIM",
-   "cap": 3.716,
+   "cap": 3.773,
    "name": "ZIM Integrated Shipping Service"
   },
   {
    "t": "EXTR",
-   "cap": 3.706,
+   "cap": 3.765,
    "name": "Extreme Networks, Inc."
   },
   {
-   "t": "OGN",
-   "cap": 3.658,
-   "name": "Organon & Co."
+   "t": "PLSE",
+   "cap": 3.71,
+   "name": "Pulse Biosciences, Inc"
   },
   {
    "t": "TRMD",
-   "cap": 3.61,
+   "cap": 3.692,
    "name": "TORM plc"
   },
   {
    "t": "FIGS",
-   "cap": 3.574,
+   "cap": 3.688,
    "name": "FIGS, Inc."
   },
   {
-   "t": "BWLP",
-   "cap": 3.56,
-   "name": "BW LPG Limited"
+   "t": "OGN",
+   "cap": 3.661,
+   "name": "Organon & Co."
   },
   {
-   "t": "DHT",
-   "cap": 3.539,
-   "name": "DHT Holdings, Inc."
-  },
-  {
-   "t": "PLSE",
-   "cap": 3.498,
-   "name": "Pulse Biosciences, Inc"
-  },
-  {
-   "t": "SGRY",
-   "cap": 3.462,
-   "name": "Surgery Partners, Inc."
+   "t": "AAOI",
+   "cap": 3.563,
+   "name": "Applied Optoelectronics, Inc."
   },
   {
    "t": "ACHC",
-   "cap": 3.457,
+   "cap": 3.557,
    "name": "Acadia Healthcare Company, Inc."
   },
   {
-   "t": "PK",
-   "cap": 3.409,
-   "name": "Park Hotels & Resorts Inc."
-  },
-  {
-   "t": "AYA",
-   "cap": 3.391,
-   "name": "Aya Gold & Silver Inc."
-  },
-  {
-   "t": "XERS",
-   "cap": 3.376,
-   "name": "Xeris Biopharma Holdings, Inc."
+   "t": "DHT",
+   "cap": 3.547,
+   "name": "DHT Holdings, Inc."
   },
   {
    "t": "GRDN",
-   "cap": 3.354,
+   "cap": 3.491,
    "name": "Guardian Pharmacy Services, Inc"
   },
   {
+   "t": "PK",
+   "cap": 3.478,
+   "name": "Park Hotels & Resorts Inc."
+  },
+  {
+   "t": "SGRY",
+   "cap": 3.463,
+   "name": "Surgery Partners, Inc."
+  },
+  {
+   "t": "XERS",
+   "cap": 3.46,
+   "name": "Xeris Biopharma Holdings, Inc."
+  },
+  {
+   "t": "DK",
+   "cap": 3.417,
+   "name": "Delek US Holdings, Inc."
+  },
+  {
+   "t": "BWLP",
+   "cap": 3.394,
+   "name": "BW LPG Limited"
+  },
+  {
+   "t": "AYA",
+   "cap": 3.351,
+   "name": "Aya Gold & Silver Inc."
+  },
+  {
    "t": "IOVA",
-   "cap": 3.326,
+   "cap": 3.313,
    "name": "Iovance Biotherapeutics, Inc."
   },
   {
    "t": "OSW",
-   "cap": 3.259,
+   "cap": 3.287,
    "name": "OneSpaWorld Holdings Limited"
   },
   {
-   "t": "WT",
-   "cap": 3.191,
-   "name": "WisdomTree, Inc."
-  },
-  {
-   "t": "AAMI",
-   "cap": 3.168,
-   "name": "Acadian Asset Management Inc."
-  },
-  {
    "t": "VCEL",
-   "cap": 3.148,
+   "cap": 3.217,
    "name": "Vericel Corporation"
   },
   {
-   "t": "ARCB",
-   "cap": 3.13,
-   "name": "ArcBest Corporation"
-  },
-  {
-   "t": "ECO",
-   "cap": 3.123,
-   "name": "Okeanis Eco Tankers Corp."
+   "t": "AAMI",
+   "cap": 3.201,
+   "name": "Acadian Asset Management Inc."
   },
   {
    "t": "FSLY",
-   "cap": 3.097,
+   "cap": 3.2,
    "name": "Fastly, Inc."
   },
   {
-   "t": "XNCR",
-   "cap": 3.072,
-   "name": "Xencor, Inc."
+   "t": "WT",
+   "cap": 3.197,
+   "name": "WisdomTree, Inc."
+  },
+  {
+   "t": "CALY",
+   "cap": 3.192,
+   "name": "Callaway Golf Company"
   },
   {
    "t": "TNK",
-   "cap": 3.047,
+   "cap": 3.136,
    "name": "Teekay Tankers Ltd."
   },
   {
-   "t": "MBX",
-   "cap": 3.015,
-   "name": "MBX Biosciences, Inc."
+   "t": "ECO",
+   "cap": 3.132,
+   "name": "Okeanis Eco Tankers Corp."
   },
   {
    "t": "DRH",
-   "cap": 3.012,
+   "cap": 3.088,
    "name": "Diamondrock Hospitality Company"
   },
   {
-   "t": "CLMT",
-   "cap": 2.9,
-   "name": "Calumet, Inc"
+   "t": "XNCR",
+   "cap": 3.044,
+   "name": "Xencor, Inc."
+  },
+  {
+   "t": "ARCB",
+   "cap": 3.036,
+   "name": "ArcBest Corporation"
   },
   {
    "t": "FLYW",
-   "cap": 2.898,
+   "cap": 3.016,
    "name": "Flywire Corporation - Voting"
   },
   {
+   "t": "MBX",
+   "cap": 3.013,
+   "name": "MBX Biosciences, Inc."
+  },
+  {
+   "t": "SLDE",
+   "cap": 2.875,
+   "name": "Slide Insurance Holdings, Inc."
+  },
+  {
    "t": "STGW",
-   "cap": 2.881,
+   "cap": 2.842,
    "name": "Stagwell Inc."
   },
   {
-   "t": "NWL",
-   "cap": 2.846,
-   "name": "Newell Brands Inc."
-  },
-  {
-   "t": "PENG",
-   "cap": 2.812,
-   "name": "Penguin Solutions, Inc."
+   "t": "CLMT",
+   "cap": 2.837,
+   "name": "Calumet, Inc"
   },
   {
    "t": "CXW",
-   "cap": 2.809,
+   "cap": 2.793,
    "name": "CoreCivic, Inc."
   },
   {
-   "t": "ATRO",
-   "cap": 2.808,
-   "name": "Astronics Corporation"
-  },
-  {
-   "t": "AXTI",
-   "cap": 2.719,
-   "name": "AXT Inc"
-  },
-  {
    "t": "PGNY",
-   "cap": 2.709,
+   "cap": 2.793,
    "name": "Progyny, Inc."
   },
   {
+   "t": "ATRO",
+   "cap": 2.773,
+   "name": "Astronics Corporation"
+  },
+  {
+   "t": "NWL",
+   "cap": 2.756,
+   "name": "Newell Brands Inc."
+  },
+  {
    "t": "DAC",
-   "cap": 2.683,
+   "cap": 2.748,
    "name": "Danaos Corporation"
   },
   {
+   "t": "PENG",
+   "cap": 2.655,
+   "name": "Penguin Solutions, Inc."
+  },
+  {
    "t": "LIND",
-   "cap": 2.653,
+   "cap": 2.655,
    "name": "Lindblad Expeditions Holdings I"
   },
   {
-   "t": "DXPE",
-   "cap": 2.513,
-   "name": "DXP Enterprises, Inc."
-  },
-  {
-   "t": "PRCH",
-   "cap": 2.492,
-   "name": "Porch Group, Inc."
-  },
-  {
    "t": "GCT",
-   "cap": 2.491,
+   "cap": 2.555,
    "name": "GigaCloud Technology Inc"
   },
   {
    "t": "ATEN",
-   "cap": 2.475,
+   "cap": 2.537,
    "name": "A10 Networks, Inc."
   },
   {
-   "t": "AMPL",
-   "cap": 2.475,
-   "name": "Amplitude, Inc."
-  },
-  {
-   "t": "NMM",
-   "cap": 2.461,
-   "name": "Navios Maritime Partners LP"
-  },
-  {
-   "t": "PEB",
-   "cap": 2.445,
-   "name": "Pebblebrook Hotel Trust"
-  },
-  {
    "t": "REPL",
-   "cap": 2.435,
+   "cap": 2.524,
    "name": "Replimune Group, Inc."
   },
   {
-   "t": "PVLA",
-   "cap": 2.427,
-   "name": "Palvella Therapeutics, Inc."
+   "t": "DXPE",
+   "cap": 2.515,
+   "name": "DXP Enterprises, Inc."
   },
   {
-   "t": "SEPN",
-   "cap": 2.422,
-   "name": "Septerna, Inc."
+   "t": "NMM",
+   "cap": 2.502,
+   "name": "Navios Maritime Partners LP"
   },
   {
-   "t": "NEOG",
-   "cap": 2.38,
-   "name": "Neogen Corporation"
+   "t": "AMPL",
+   "cap": 2.49,
+   "name": "Amplitude, Inc."
+  },
+  {
+   "t": "PRCH",
+   "cap": 2.481,
+   "name": "Porch Group, Inc."
+  },
+  {
+   "t": "PEB",
+   "cap": 2.468,
+   "name": "Pebblebrook Hotel Trust"
   },
   {
    "t": "LIFE",
-   "cap": 2.365,
+   "cap": 2.438,
    "name": "Ethos Technologies Inc."
   },
   {
+   "t": "NEOG",
+   "cap": 2.417,
+   "name": "Neogen Corporation"
+  },
+  {
+   "t": "AXTI",
+   "cap": 2.412,
+   "name": "AXT Inc"
+  },
+  {
+   "t": "PVLA",
+   "cap": 2.407,
+   "name": "Palvella Therapeutics, Inc."
+  },
+  {
    "t": "CTOS",
-   "cap": 2.363,
+   "cap": 2.385,
    "name": "Custom Truck One Source, Inc."
   },
   {
-   "t": "WTTR",
-   "cap": 2.551,
-   "name": "Select Water Solutions, Inc."
-  },
-  {
-   "t": "DCO",
-   "cap": 2.275,
-   "name": "Ducommun Incorporated"
+   "t": "SEPN",
+   "cap": 2.337,
+   "name": "Septerna, Inc."
   },
   {
    "t": "ARDT",
-   "cap": 2.267,
+   "cap": 2.317,
    "name": "Ardent Health, Inc."
   },
   {
-   "t": "COHU",
-   "cap": 2.22,
-   "name": "Cohu, Inc."
-  },
-  {
-   "t": "BHVN",
-   "cap": 2.181,
-   "name": "Biohaven Ltd."
-  },
-  {
-   "t": "TOP",
-   "cap": 2.165,
-   "name": "TOP Financial Group Limited"
+   "t": "WTTR",
+   "cap": 2.518,
+   "name": "Select Water Solutions, Inc."
   },
   {
    "t": "ATEX",
-   "cap": 2.155,
+   "cap": 2.263,
    "name": "Anterix Inc."
   },
   {
+   "t": "DCO",
+   "cap": 2.251,
+   "name": "Ducommun Incorporated"
+  },
+  {
    "t": "VSTS",
-   "cap": 2.131,
+   "cap": 2.186,
    "name": "Vestis Corporation"
   },
   {
-   "t": "FTRE",
-   "cap": 2.115,
-   "name": "Fortrea Holdings Inc."
+   "t": "BHVN",
+   "cap": 2.178,
+   "name": "Biohaven Ltd."
+  },
+  {
+   "t": "CLOV",
+   "cap": 2.174,
+   "name": "Clover Health Investments, Corp"
   },
   {
    "t": "MAN",
-   "cap": 2.109,
+   "cap": 2.144,
    "name": "ManpowerGroup"
   },
   {
    "t": "ECPG",
-   "cap": 2.098,
+   "cap": 2.139,
    "name": "Encore Capital Group Inc"
   },
   {
+   "t": "FTRE",
+   "cap": 2.13,
+   "name": "Fortrea Holdings Inc."
+  },
+  {
+   "t": "COHU",
+   "cap": 2.099,
+   "name": "Cohu, Inc."
+  },
+  {
    "t": "TRAX",
-   "cap": 2.093,
+   "cap": 2.096,
    "name": "First Tracks Biotherapeutics, I"
   },
   {
-   "t": "PURR",
-   "cap": 2.08,
-   "name": "Hyperliquid Strategies Inc"
+   "t": "TOP",
+   "cap": 2.096,
+   "name": "TOP Financial Group Limited"
   },
   {
-   "t": "NLST",
-   "cap": 2.08,
-   "name": "Netlist, Inc. Common Stock"
-  },
-  {
-   "t": "XHR",
-   "cap": 2.223,
-   "name": "Xenia Hotels & Resorts, Inc."
+   "t": "ETON",
+   "cap": 2.081,
+   "name": "Eton Pharmaceuticals, Inc."
   },
   {
    "t": "DAO",
-   "cap": 2.039,
+   "cap": 2.076,
    "name": "Youdao, Inc."
   },
   {
+   "t": "XHR",
+   "cap": 2.221,
+   "name": "Xenia Hotels & Resorts, Inc."
+  },
+  {
+   "t": "PURR",
+   "cap": 2.055,
+   "name": "Hyperliquid Strategies Inc"
+  },
+  {
+   "t": "KRSA",
+   "cap": 2.053,
+   "name": "Korsana Biosciences, Inc."
+  },
+  {
    "t": "CHRN",
-   "cap": 2.015,
+   "cap": 2.041,
    "name": "ChronoScale Holdings Corporatio"
   },
   {
    "t": "PBI",
-   "cap": 2.013,
+   "cap": 2.04,
    "name": "Pitney Bowes Inc."
   },
   {
+   "t": "RLJ",
+   "cap": 2.035,
+   "name": "RLJ Lodging Trust"
+  },
+  {
    "t": "LPG",
-   "cap": 1.985,
+   "cap": 1.994,
    "name": "Dorian LPG Ltd."
   },
   {
    "t": "ULCC",
-   "cap": 1.977,
+   "cap": 1.968,
    "name": "Frontier Group Holdings, Inc."
   },
   {
-   "t": "RLJ",
-   "cap": 1.98,
-   "name": "RLJ Lodging Trust"
-  },
-  {
-   "t": "HLF",
-   "cap": 1.957,
-   "name": "Herbalife Ltd."
-  },
-  {
-   "t": "KRSA",
-   "cap": 1.956,
-   "name": "Korsana Biosciences, Inc."
-  },
-  {
-   "t": "ETON",
-   "cap": 1.947,
-   "name": "Eton Pharmaceuticals, Inc."
-  },
-  {
    "t": "CRCT",
-   "cap": 1.916,
+   "cap": 1.941,
    "name": "Cricut, Inc."
   },
   {
-   "t": "SDGR",
-   "cap": 1.914,
-   "name": "Schrodinger, Inc."
-  },
-  {
-   "t": "ENR",
-   "cap": 1.912,
-   "name": "Energizer Holdings, Inc."
-  },
-  {
-   "t": "VIR",
-   "cap": 1.902,
-   "name": "Vir Biotechnology, Inc."
-  },
-  {
-   "t": "WKC",
-   "cap": 1.891,
-   "name": "World Kinect Corporation"
-  },
-  {
-   "t": "GRC",
-   "cap": 1.889,
-   "name": "Gorman-Rupp Company (The)"
-  },
-  {
-   "t": "AEHR",
-   "cap": 1.875,
-   "name": "Aehr Test Systems"
-  },
-  {
-   "t": "MGRT",
-   "cap": 1.867,
-   "name": "Mega Fortune Company Limited"
-  },
-  {
-   "t": "DHC",
-   "cap": 1.855,
-   "name": "Diversified Healthcare Trust"
-  },
-  {
-   "t": "GFR",
-   "cap": 1.849,
-   "name": "Greenfire Resources Ltd."
-  },
-  {
    "t": "ABSI",
-   "cap": 1.833,
+   "cap": 1.928,
    "name": "Absci Corporation"
   },
   {
-   "t": "NGL",
-   "cap": 0.0,
-   "name": "NGL ENERGY PARTNERS LP"
+   "t": "HLF",
+   "cap": 1.921,
+   "name": "Herbalife Ltd."
   },
   {
-   "t": "LILAK",
-   "cap": 1.779,
-   "name": "Liberty Latin America Ltd."
+   "t": "WKC",
+   "cap": 1.909,
+   "name": "World Kinect Corporation"
+  },
+  {
+   "t": "DHC",
+   "cap": 1.901,
+   "name": "Diversified Healthcare Trust"
+  },
+  {
+   "t": "VIR",
+   "cap": 1.889,
+   "name": "Vir Biotechnology, Inc."
+  },
+  {
+   "t": "ENR",
+   "cap": 1.886,
+   "name": "Energizer Holdings, Inc."
+  },
+  {
+   "t": "GRC",
+   "cap": 1.866,
+   "name": "Gorman-Rupp Company (The)"
+  },
+  {
+   "t": "GFR",
+   "cap": 1.856,
+   "name": "Greenfire Resources Ltd."
+  },
+  {
+   "t": "IDT",
+   "cap": 1.827,
+   "name": "IDT Corporation"
+  },
+  {
+   "t": "MGRT",
+   "cap": 1.826,
+   "name": "Mega Fortune Company Limited"
   },
   {
    "t": "LILA",
-   "cap": 1.777,
+   "cap": 1.826,
    "name": "Liberty Latin America Ltd."
   },
   {
-   "t": "GIC",
-   "cap": 1.751,
-   "name": "Global Industrial Company"
-  },
-  {
-   "t": "UPBD",
-   "cap": 1.727,
-   "name": "Upbound Group, Inc."
-  },
-  {
-   "t": "PRG",
-   "cap": 1.72,
-   "name": "PROG Holdings, Inc."
+   "t": "LILAK",
+   "cap": 1.816,
+   "name": "Liberty Latin America Ltd."
   },
   {
    "t": "RDWR",
-   "cap": 1.713,
+   "cap": 1.795,
    "name": "Radware Ltd."
   },
   {
-   "t": "TRLV",
-   "cap": 1.674,
-   "name": "Trulieve Cannabis Corp. Subordi"
+   "t": "AGL",
+   "cap": 1.783,
+   "name": "agilon health, inc."
   },
   {
-   "t": "AGL",
-   "cap": 1.66,
-   "name": "agilon health, inc."
+   "t": "GIC",
+   "cap": 1.773,
+   "name": "Global Industrial Company"
+  },
+  {
+   "t": "UCTT",
+   "cap": 1.772,
+   "name": "Ultra Clean Holdings, Inc."
+  },
+  {
+   "t": "UPBD",
+   "cap": 1.767,
+   "name": "Upbound Group, Inc."
+  },
+  {
+   "t": "AEHR",
+   "cap": 1.687,
+   "name": "Aehr Test Systems"
+  },
+  {
+   "t": "CBRL",
+   "cap": 1.683,
+   "name": "Cracker Barrel Old Country Stor"
+  },
+  {
+   "t": "HYMC",
+   "cap": 1.658,
+   "name": "Hycroft Mining Holding Corporat"
   },
   {
    "t": "PSNL",
@@ -1434,154 +1489,159 @@
    "name": "Personalis, Inc."
   },
   {
-   "t": "BFLY",
-   "cap": 1.645,
-   "name": "Butterfly Network, Inc."
-  },
-  {
    "t": "SG",
-   "cap": 1.628,
+   "cap": 1.648,
    "name": "Sweetgreen, Inc."
   },
   {
-   "t": "IMOS",
-   "cap": 1.627,
-   "name": "ChipMOS TECHNOLOGIES INC."
-  },
-  {
-   "t": "CBRL",
-   "cap": 1.621,
-   "name": "Cracker Barrel Old Country Stor"
+   "t": "BFLY",
+   "cap": 1.64,
+   "name": "Butterfly Network, Inc."
   },
   {
    "t": "NBTX",
-   "cap": 1.62,
+   "cap": 1.594,
    "name": "Nanobiotix S.A."
   },
   {
+   "t": "TRLV",
+   "cap": 1.583,
+   "name": "Trulieve Cannabis Corp. Subordi"
+  },
+  {
    "t": "ANAB",
-   "cap": 1.558,
+   "cap": 1.542,
    "name": "AnaptysBio, Inc."
   },
   {
+   "t": "SCL",
+   "cap": 1.54,
+   "name": "Stepan Company"
+  },
+  {
+   "t": "IMOS",
+   "cap": 1.536,
+   "name": "ChipMOS TECHNOLOGIES INC."
+  },
+  {
+   "t": "PBT",
+   "cap": 1.492,
+   "name": "Permian Basin Royalty Trust"
+  },
+  {
+   "t": "BJRI",
+   "cap": 1.461,
+   "name": "BJ's Restaurants, Inc."
+  },
+  {
    "t": "NEXA",
-   "cap": 1.477,
+   "cap": 1.448,
    "name": "Nexa Resources S.A."
   },
   {
    "t": "NAT",
-   "cap": 1.427,
+   "cap": 1.446,
    "name": "Nordic American Tankers Limited"
   },
   {
-   "t": "BJRI",
-   "cap": 1.416,
-   "name": "BJ's Restaurants, Inc."
-  },
-  {
-   "t": "ALNT",
-   "cap": 1.416,
-   "name": "Allient Inc."
-  },
-  {
-   "t": "PBT",
-   "cap": 1.411,
-   "name": "Permian Basin Royalty Trust"
-  },
-  {
    "t": "LBRX",
-   "cap": 1.403,
+   "cap": 1.418,
    "name": "LB Pharmaceuticals Inc"
   },
   {
    "t": "TEN",
-   "cap": 1.393,
+   "cap": 1.411,
    "name": "Tsakos Energy Navigation Ltd"
   },
   {
-   "t": "AMAL",
-   "cap": 1.383,
-   "name": "Amalgamated Financial Corp."
+   "t": "VOR",
+   "cap": 1.403,
+   "name": "Vor Biopharma Inc."
   },
   {
-   "t": "IBTA",
-   "cap": 1.376,
-   "name": "Ibotta, Inc."
+   "t": "AMN",
+   "cap": 1.393,
+   "name": "AMN Healthcare Services Inc"
+  },
+  {
+   "t": "ALNT",
+   "cap": 1.386,
+   "name": "Allient Inc."
   },
   {
    "t": "CMPS",
-   "cap": 1.376,
+   "cap": 1.383,
    "name": "COMPASS Pathways Plc - American"
   },
   {
    "t": "RSKD",
-   "cap": 1.363,
+   "cap": 1.38,
    "name": "Riskified Ltd."
   },
   {
-   "t": "JBIO",
-   "cap": 1.347,
-   "name": "Jade Biosciences, Inc."
+   "t": "INNV",
+   "cap": 1.375,
+   "name": "InnovAge Holding Corp."
+  },
+  {
+   "t": "AMAL",
+   "cap": 1.364,
+   "name": "Amalgamated Financial Corp."
+  },
+  {
+   "t": "IBTA",
+   "cap": 1.339,
+   "name": "Ibotta, Inc."
   },
   {
    "t": "EPC",
-   "cap": 1.339,
+   "cap": 1.327,
    "name": "Edgewell Personal Care Company"
   },
   {
    "t": "CRSR",
-   "cap": 1.337,
+   "cap": 1.324,
    "name": "Corsair Gaming, Inc."
   },
   {
-   "t": "VOR",
-   "cap": 1.329,
-   "name": "Vor Biopharma Inc."
-  },
-  {
-   "t": "TH",
-   "cap": 1.323,
-   "name": "Target Hospitality Corp."
-  },
-  {
-   "t": "AMN",
-   "cap": 1.32,
-   "name": "AMN Healthcare Services Inc"
-  },
-  {
-   "t": "INNV",
-   "cap": 1.315,
-   "name": "InnovAge Holding Corp."
-  },
-  {
    "t": "ANRO",
-   "cap": 1.298,
+   "cap": 1.313,
    "name": "Alto Neuroscience, Inc."
   },
   {
    "t": "DGICB",
-   "cap": 1.283,
+   "cap": 1.291,
    "name": "Donegal Group, Inc."
   },
   {
-   "t": "BAND",
-   "cap": 1.28,
-   "name": "Bandwidth Inc."
+   "t": "SENEB",
+   "cap": 1.252,
+   "name": "Seneca Foods Corp."
+  },
+  {
+   "t": "TH",
+   "cap": 1.248,
+   "name": "Target Hospitality Corp."
   },
   {
    "t": "SLN",
-   "cap": 1.242,
+   "cap": 1.241,
    "name": "Silence Therapeutics Plc - Amer"
   },
   {
-   "t": "SENEB",
-   "cap": 1.226,
+   "t": "SENEA",
+   "cap": 1.241,
    "name": "Seneca Foods Corp."
   },
   {
-   "t": "SENEA",
-   "cap": 1.218,
-   "name": "Seneca Foods Corp."
+   "t": "BAND",
+   "cap": 1.237,
+   "name": "Bandwidth Inc."
+  },
+  {
+   "t": "GDYN",
+   "cap": 1.189,
+   "name": "Grid Dynamics Holdings, Inc."
   },
   {
    "t": "HZO",
@@ -1590,72 +1650,57 @@
   },
   {
    "t": "NPK",
-   "cap": 1.189,
+   "cap": 1.158,
    "name": "National Presto Industries, Inc"
   },
   {
-   "t": "GDYN",
-   "cap": 1.183,
-   "name": "Grid Dynamics Holdings, Inc."
-  },
-  {
-   "t": "AGXI",
-   "cap": 1.177,
-   "name": "Ace Green Holdings, Inc. Common Stock"
-  },
-  {
-   "t": "AMBQ",
-   "cap": 1.172,
-   "name": "Ambiq Micro, Inc."
-  },
-  {
-   "t": "CBLL",
-   "cap": 1.144,
-   "name": "CeriBell, Inc."
-  },
-  {
    "t": "MRVI",
-   "cap": 1.965,
+   "cap": 1.989,
    "name": "Maravai LifeSciences Holdings, "
   },
   {
    "t": "DRTS",
-   "cap": 1.114,
+   "cap": 1.141,
    "name": "Alpha Tau Medical Ltd."
   },
   {
-   "t": "ICHR",
-   "cap": 1.091,
-   "name": "Ichor Holdings"
+   "t": "AMBQ",
+   "cap": 1.113,
+   "name": "Ambiq Micro, Inc."
   },
   {
    "t": "CODI",
-   "cap": 1.08,
+   "cap": 1.083,
    "name": "D/B/A Compass Diversified Holdi"
   },
   {
    "t": "ANDG",
-   "cap": 1.07,
+   "cap": 1.058,
    "name": "Andersen Group Inc."
   },
   {
    "t": "MYE",
-   "cap": 1.055,
+   "cap": 1.034,
    "name": "Myers Industries, Inc."
   },
   {
    "t": "TRNS",
-   "cap": 1.048,
+   "cap": 1.032,
    "name": "Transcat, Inc."
   },
   {
    "t": "CYRX",
-   "cap": 1.033,
+   "cap": 1.022,
    "name": "CryoPort, Inc."
   },
   {
+   "t": "ICHR",
+   "cap": 1.019,
+   "name": "Ichor Holdings"
+  },
+  {
    "t": "IRWD",
-   "cap": 1.007,
+   "cap": 1.005,
    "name": "Ironwood Pharmaceuticals, Inc."
   }
  ]
