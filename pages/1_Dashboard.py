@@ -816,37 +816,40 @@ def _ev_kpi(label, row):
             f'<div class="dz-kpi-v" style="color:{ec}">{ev:+.2f}%</div>'
             f'<div class="dz-kpi-s">平均報酬 {row["avg"]:+.2f}%</div></div>')
 
-html(f"""
-<div class="dz-g2">
-  <div class="dz-panel"><div class="dz-body">
-    <div class="dz-h2">🎯 勝率表現</div>
-    <div class="dz-pair">{_wr_kpi("1個月勝率", _wr_row_20)}{_wr_kpi("3個月勝率", _wr_row)}</div>
-  </div></div>
-  <div class="dz-panel"><div class="dz-body">
-    <div class="dz-h2">📈 期望值表現</div>
-    <div class="dz-pair">{_ev_kpi("1個月期望值", _wr_row_20)}{_ev_kpi("3個月期望值", _wr_row)}</div>
-  </div></div>
-</div>""")
+# 2026-12-07：勝率表現／期望值表現先隱藏（資料與計算保留），要恢復顯示改成 True 即可
+SHOW_WINRATE = False
+if SHOW_WINRATE:
+    html(f"""
+    <div class="dz-g2">
+      <div class="dz-panel"><div class="dz-body">
+        <div class="dz-h2">🎯 勝率表現</div>
+        <div class="dz-pair">{_wr_kpi("1個月勝率", _wr_row_20)}{_wr_kpi("3個月勝率", _wr_row)}</div>
+      </div></div>
+      <div class="dz-panel"><div class="dz-body">
+        <div class="dz-h2">📈 期望值表現</div>
+        <div class="dz-pair">{_ev_kpi("1個月期望值", _wr_row_20)}{_ev_kpi("3個月期望值", _wr_row)}</div>
+      </div></div>
+    </div>""")
 
-with st.expander("勝率與期望值的計算依據"):
-    if _above260:
-        _all20 = [r['wr'] for r in _WR_TABLE_20D]
-        _all60 = [r['wr'] for r in _WR_TABLE]
-        def _pct(wr, allw):
-            return round(sum(1 for w in allw if w <= wr) / len(allw) * 100)
-        _lines = []
-        for lbl, row, allw in [("1個月", _wr_row_20, _all20), ("3個月", _wr_row, _all60)]:
-            if row:
-                _lines.append(f"<li><b>{lbl}</b>：勝率 {row['wr']:.1f}%（全表 P{_pct(row['wr'], allw)} 百分位）、"
-                              f"平均報酬 {row['avg']:+.2f}%、樣本 n={row['n']}</li>")
-            else:
-                _lines.append(f"<li><b>{lbl}</b>：此組合查無資料</li>")
-        html(f'<div style="color:#94a3b8;font-size:0.95rem">目前條件：SPY 季線乖離 {fmt(_dev_now)}（桶 {_dev_bkt}）'
-             f' × VIX {_vix_now}（桶 {_vix_bkt}），SPY 位於 EMA260 之上。<ul>{"".join(_lines)}</ul></div>')
-    else:
-        html(f'<div style="color:#94a3b8;font-size:0.95rem">SPY 位於 EMA260 下方 {fmt(D["spy_vs_260ma"])}，'
-             f'回測條件不成立，勝率與期望值不適用。</div>')
-    st.caption("期望值 = 勝率 × 平均報酬。資料期間 2000–2026、SPY 位於年線（EMA260）之上，含存活者偏差。")
+    with st.expander("勝率與期望值的計算依據"):
+        if _above260:
+            _all20 = [r['wr'] for r in _WR_TABLE_20D]
+            _all60 = [r['wr'] for r in _WR_TABLE]
+            def _pct(wr, allw):
+                return round(sum(1 for w in allw if w <= wr) / len(allw) * 100)
+            _lines = []
+            for lbl, row, allw in [("1個月", _wr_row_20, _all20), ("3個月", _wr_row, _all60)]:
+                if row:
+                    _lines.append(f"<li><b>{lbl}</b>：勝率 {row['wr']:.1f}%（全表 P{_pct(row['wr'], allw)} 百分位）、"
+                                  f"平均報酬 {row['avg']:+.2f}%、樣本 n={row['n']}</li>")
+                else:
+                    _lines.append(f"<li><b>{lbl}</b>：此組合查無資料</li>")
+            html(f'<div style="color:#94a3b8;font-size:0.95rem">目前條件：SPY 季線乖離 {fmt(_dev_now)}（桶 {_dev_bkt}）'
+                 f' × VIX {_vix_now}（桶 {_vix_bkt}），SPY 位於 EMA260 之上。<ul>{"".join(_lines)}</ul></div>')
+        else:
+            html(f'<div style="color:#94a3b8;font-size:0.95rem">SPY 位於 EMA260 下方 {fmt(D["spy_vs_260ma"])}，'
+                 f'回測條件不成立，勝率與期望值不適用。</div>')
+        st.caption("期望值 = 勝率 × 平均報酬。資料期間 2000–2026、SPY 位於年線（EMA260）之上，含存活者偏差。")
 
 # ── 廣度分歧觀察（2026-11-04 新增：純觀察，不改變任何進場規則）──
 #   問題意識：燈號只看八大權值股。若 AI 泡沫破裂、八大持續崩而市場其餘部分仍健康，
