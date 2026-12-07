@@ -1,0 +1,8 @@
+# 全站深色主題（2026-12 改版，配色與大盤壓力儀表板一致）
+[theme]
+base = "dark"
+primaryColor = "#22c55e"
+backgroundColor = "#0a1119"
+secondaryBackgroundColor = "#0e1824"
+textColor = "#e2e8f0"
+borderColor = "#1e2b3a"

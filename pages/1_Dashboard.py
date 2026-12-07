@@ -3,67 +3,109 @@ import yfinance as yf
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
+import re
 st.markdown("""
 <style>
   /* ── 全頁字級放大（適合 50 歲以上閱讀）2026-09-15 ───────────────
-     rem 以 html 根字級為準：16px → 20px，本頁所有 rem 尺寸一次放大 1.25 倍。
-     下方再補 Streamlit 內建元件（標題／按鈕／輸入框／指標）的個別字級。      */
+     rem 以 html 根字級為準：16px → 20px，本頁所有 rem 尺寸一次放大 1.25 倍。 */
   html { font-size: 20px; }
   body, .stApp, [data-testid="stAppViewContainer"] { font-size: 1rem; line-height: 1.65; }
   [data-testid="stMarkdownContainer"] p,
   [data-testid="stMarkdownContainer"] li { font-size: 1rem; line-height: 1.65; }
-  [data-testid="stMarkdownContainer"] h1 { font-size: 2.1rem; }
-  [data-testid="stMarkdownContainer"] h2 { font-size: 1.75rem; }
-  [data-testid="stMarkdownContainer"] h3 { font-size: 1.4rem; }
-  [data-testid="stMarkdownContainer"] h4 { font-size: 1.2rem; }
   [data-testid="stMetricValue"] { font-size: 1.9rem !important; }
+  [data-testid="stMetricValue"] div, [data-testid="stMetricValue"] p { font-size: 1.6rem !important; font-weight: 700; }
   [data-testid="stMetricLabel"] p { font-size: 1rem !important; }
   [data-testid="stMetricDelta"] { font-size: 1rem !important; }
-  [data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] label { font-size: 1rem !important; }
-  [data-testid="stCaptionContainer"] p { font-size: 0.92rem !important; }
-  .stButton button, .stDownloadButton button { font-size: 1rem; padding: 0.5rem 0.9rem; }
   .stButton button p { font-size: 1rem; }
-  .stTextInput input, .stNumberInput input, .stDateInput input,
-  [data-baseweb="select"] div, [data-baseweb="tab"] p { font-size: 1rem; }
   [data-testid="stExpander"] summary p, details summary { font-size: 1.05rem; }
   [data-testid="stSidebar"] * { font-size: 1rem; }
   [data-testid="stSidebarNav"] a span, [data-testid="stSidebarNavLink"] span { font-size: 1.02rem; }
-  [data-testid="stTable"] td, [data-testid="stTable"] th { font-size: 1rem; }
-  /* 說明文字統一加大行距，長段落才讀得順 */
-  .block-container span, .block-container div { line-height: 1.6; }
-  .block-container { padding-top: 1.2rem; padding-bottom: 1rem; }
-  .metric-card {
-    background: #1a1f2e; border-radius: 10px; padding: 14px 16px;
-    border: 1px solid #2d3748; margin-bottom: 8px;
+  .block-container { padding-top: 3.4rem; padding-bottom: 1rem; }
+
+  /* ── 2026-12 改版：深色面板式儀表板 ───────────────────────────── */
+  .dz-top   { display:flex; align-items:center; flex-wrap:wrap; gap:10px 20px; padding:2px 2px 4px; }
+  .dz-sym   { font-size:1.75rem; font-weight:800; color:#f1f5f9; letter-spacing:.01em; }
+  .dz-px    { font-size:1.75rem; font-weight:800; color:#4ade80; margin-left:-8px; }
+  .dz-meta  { color:#94a3b8; font-size:1.05rem; }
+  .dz-meta b{ font-weight:600; }
+  .dz-sep   { width:1px; height:28px; background:#334155; }
+  .dz-tag   { border:1.5px solid currentColor; border-radius:8px; padding:1px 12px; font-weight:700; font-size:1.02rem; }
+  .dz-pill  { border:2px solid currentColor; border-radius:12px; padding:6px 20px; font-weight:800;
+              font-size:1.2rem; display:inline-flex; align-items:center; gap:10px; white-space:nowrap; }
+  .dz-dot   { width:18px; height:18px; border-radius:50%; background:currentColor; display:inline-block; }
+
+  .dz-panel { background:#0e1824; border:1px solid #1e2b3a; border-radius:14px; overflow:hidden; margin-bottom:2px; }
+  .dz-phd   { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+              padding:14px 22px; border-bottom:1px solid #1e2b3a; }
+  .dz-h1    { font-size:1.6rem; font-weight:800; color:#f1f5f9; }
+  .dz-h2    { font-size:1.18rem; font-weight:700; color:#e2e8f0; display:flex; align-items:center; gap:10px; }
+  .dz-flag  { font-size:1.1rem; font-weight:700; display:flex; align-items:center; gap:8px; }
+  .dz-status{ display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid #1e2b3a; }
+  .dz-status > div { padding:14px 22px 16px; }
+  .dz-status > div + div { border-left:1px solid #1e2b3a; }
+  .dz-lbl   { color:#cbd5e1; font-size:1rem; }
+  .dz-big   { font-size:1.9rem; font-weight:800; line-height:1.35; margin:2px 0; }
+  .dz-sub   { color:#94a3b8; font-size:1rem; }
+  .dz-body  { padding:14px 18px 18px; }
+  .dz-body > .dz-h2 { margin:0 4px 12px; }
+
+  .dz-card  { background:#0b141e; border:1px solid #1f2c3b; border-radius:12px; padding:14px 14px; }
+  /* auto-fit：依容器寬度自動換行，側欄展開或手機上卡片也不會被擠扁 */
+  .dz-g5    { display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:12px; }
+  .dz-g3    { display:grid; grid-template-columns:repeat(auto-fit,minmax(198px,1fr)); gap:12px; }
+  .dz-g4    { display:grid; grid-template-columns:repeat(auto-fit,minmax(105px,1fr)); gap:8px; }
+  .dz-g2    { display:grid; grid-template-columns:repeat(auto-fit,minmax(440px,1fr)); gap:14px; }
+
+  .dz-ind   { display:flex; gap:12px; align-items:flex-start; }
+  .dz-ico   { flex:0 0 auto; width:48px; height:48px; border-radius:50%; border:1.5px solid;
+              display:flex; align-items:center; justify-content:center; }
+  .dz-ind-t { color:#e2e8f0; font-size:0.98rem; font-weight:600; line-height:1.35; }
+  .dz-ind-v { font-size:1.75rem; font-weight:800; line-height:1.3; }
+  .dz-ind-s { color:#cbd5e1; font-size:0.95rem; }
+  .dz-bar   { height:8px; background:#253244; border-radius:4px; margin:12px 4px 2px; position:relative; }
+  .dz-bar > i { display:block; height:100%; border-radius:4px; }
+  .dz-bar > b { position:absolute; top:-3px; width:2px; height:14px; background:#64748b; border-radius:1px; }
+
+  .dz-combo { display:flex; gap:12px; align-items:center; }
+  .dz-ring  { flex:0 0 auto; width:70px; height:70px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .dz-ring > div { width:48px; height:48px; border-radius:50%; background:#0b141e; }
+  .dz-prob  { font-size:1.7rem; font-weight:800; line-height:1.15; }
+  .dz-prob small { font-size:1.2rem; }
+  .dz-cname { color:#e2e8f0; font-size:1.02rem; font-weight:700; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dz-cnote { color:#94a3b8; font-size:0.9rem; }
+  .dz-cfoot { border-top:1px solid #1f2c3b; margin-top:12px; padding-top:8px; color:#cbd5e1; font-size:0.98rem; }
+
+  .dz-chip  { background:#0b141e; border:1px solid #1f2c3b; border-radius:10px; padding:6px 4px; text-align:center; line-height:1.3; }
+  .dz-chip .t { color:#f1f5f9; font-weight:800; font-size:1.02rem; letter-spacing:.03em; }
+  .dz-chip .m { font-size:1.15rem; font-weight:800; }
+  .dz-chip .d { font-size:1rem; font-weight:700; }
+  .dz-note  { margin-top:10px; font-size:1rem; color:#cbd5e1; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+
+  .dz-kpi   { text-align:center; padding:10px 18px 12px; }
+  .dz-kpi + .dz-kpi { border-left:1px solid #1f2c3b; }
+  .dz-kpi-l { color:#cbd5e1; font-size:1rem; }
+  .dz-kpi-v { font-size:1.9rem; font-weight:800; line-height:1.35; }
+  .dz-kpi-s { color:#94a3b8; font-size:0.95rem; }
+  .dz-scale { display:flex; justify-content:space-between; color:#94a3b8; font-size:0.85rem; margin:2px 4px 0; }
+  .dz-pair  { display:grid; grid-template-columns:1fr 1fr; background:#0b141e; border:1px solid #1f2c3b; border-radius:12px; }
+
+  /* 窄螢幕（手機）：狀態列改上下排、大組合卡改單欄 */
+  @media (max-width: 900px)  {
+    .dz-status { grid-template-columns:1fr; }
+    .dz-status > div + div { border-left:none; border-top:1px solid #1e2b3a; }
+    .dz-g2 { grid-template-columns:1fr; }
   }
-  .card-red   { border-color: #dc2626 !important; }
-  .card-yellow{ border-color: #d97706 !important; }
-  .card-green { border-color: #1e293b !important; }
-  .val-green  { color: #4ade80; font-size: 1.58rem; font-weight: 700; }
-  .val-yellow { color: #fbbf24; font-size: 1.58rem; font-weight: 700; }
-  .val-red    { color: #f87171; font-size: 1.58rem; font-weight: 700; }
-  .val-neutral{ color: #94a3b8; font-size: 1.58rem; font-weight: 700; }
-  .badge-green { background:#14532d; color:#4ade80; padding:2px 8px; border-radius:10px; font-size:0.9rem; font-weight:700; }
-  .badge-yellow{ background:#451a03; color:#fbbf24; padding:2px 8px; border-radius:10px; font-size:0.9rem; font-weight:700; }
-  .badge-red   { background:#7f1d1d; color:#f87171; padding:2px 8px; border-radius:10px; font-size:0.9rem; font-weight:700; }
-  .desc-text  { color: #64748b; font-size: 0.9rem; margin-top: 4px; line-height: 1.4; }
-  .lift-tag   { color: #475569; font-size: 0.9rem; }
-  .combo-active  { background:#1e1b4b; border:1px solid #4f46e5; border-radius:8px; padding:10px 14px; margin-bottom:6px; }
-  .combo-recent  { background:#1c1500; border:1px solid #d97706; border-radius:8px; padding:10px 14px; margin-bottom:6px; }
-  .combo-inactive{ background:#111827; border:1px solid #1e293b; border-radius:8px; padding:10px 14px; margin-bottom:6px; opacity:0.6; }
-  .uvxy-warn  { background:#451a03; border:1px solid #d97706; border-radius:8px; padding:10px 14px; color:#fcd34d; font-size:0.9rem; }
-  .uvxy-ok    { background:#111827; border:1px solid #1e293b; border-radius:8px; padding:10px 14px; color:#475569; font-size:0.9rem; }
-  .overall-green { background:linear-gradient(135deg,#052e16,#14532d); border:1px solid #16a34a; border-radius:12px; padding:16px 20px; }
-  .overall-yellow{ background:linear-gradient(135deg,#1c1500,#3a2800); border:1px solid #d97706; border-radius:12px; padding:16px 20px; }
-  .overall-red   { background:linear-gradient(135deg,#2d0000,#450a0a); border:1px solid #dc2626; border-radius:12px; padding:16px 20px; }
-  .ov-green-title{ color:#4ade80; font-size:1.21rem; font-weight:700; }
-  .ov-yellow-title{color:#fbbf24; font-size:1.21rem; font-weight:700;}
-  .ov-red-title  { color:#f87171; font-size:1.21rem; font-weight:700; }
-  .section-hdr{ font-size:0.9rem; text-transform:uppercase; letter-spacing:0.1em; color:#475569; margin-bottom:6px; margin-top:4px; }
-  .ldr-chip-up   { background:#14532d; color:#4ade80; padding:2px 7px; border-radius:6px; font-size:0.9rem; font-weight:700; font-family:monospace; margin-right:4px; }
-  .ldr-chip-down { background:#7f1d1d; color:#f87171; padding:2px 7px; border-radius:6px; font-size:0.9rem; font-weight:700; font-family:monospace; margin-right:4px; }
 </style>
 """, unsafe_allow_html=True)
+
+
+def html(s):
+    """把多行 HTML 壓成一行再送進 st.markdown。
+    Markdown 遇到空行或 4 格縮排會把後面的 HTML 當成程式碼區塊印出來，所以一律先壓平。"""
+    s = re.sub(r'>\s+<', '><', s.strip())
+    s = re.sub(r'\s*\n\s*', ' ', s)
+    s = s.replace('$', '&#36;')   # 避免 Streamlit 把兩個 $ 之間當成 LaTeX 數學式
+    st.markdown(s, unsafe_allow_html=True)
 # ── Data fetch ────────────────────────────────────────────────────
 @st.cache_data(ttl=3600, show_spinner="載入最新市場數據中…")
 def fetch_data():
@@ -397,23 +439,7 @@ def color_for(key, st_val, inv=False):
     return '#ef4444'
 def fmt(val):
     return f"+{val}%" if val > 0 else f"{val}%"
-def card(title, val_str, st_val, desc, series, inv=False, lift=None, note=None):
-    col_str = color_for('', st_val)
-    note_html = f' <span style="font-size:0.9rem;color:#6366f1;background:#1e1b4b;padding:1px 5px;border-radius:4px">{note}</span>' if note else ''
-    lift_html = f'<span class="lift-tag">實證倍率 {lift}</span>' if lift else ''
-    st.markdown(f"""
-    <div class="metric-card card-{st_val}">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start">
-        <span style="font-size:0.9rem;color:#94a3b8">{title}{note_html}</span>
-        {BADGE[st_val]}
-      </div>
-      <div class="{VAL_CLASS[st_val]}" style="margin:4px 0 2px">{val_str}</div>
-      {lift_html}
-      <div class="desc-text">{desc}</div>
-    </div>
-    """, unsafe_allow_html=True)
-    st.plotly_chart(sparkline(series, col_str), use_container_width=True,
-                    config={'displayModeBar':False}, key=f"chart_{title[:8]}")
+
 # ── Main ──────────────────────────────────────────────────────────
 D = fetch_data()
 st_cme  = status('cme',   D['cme_excess_10d'])
@@ -467,291 +493,20 @@ elif n_lit >= 1:
     overall = 'yellow'
 else:
     overall = 'green'
-# ── Header ───────────────────────────────────────────────────────
-col_title, col_refresh = st.columns([5, 1])
-with col_title:
-    st.markdown("## 📊 大盤壓力儀表板")
-    st.markdown(f"<span style='color:#64748b;font-size:0.9rem'>數據截至 {D['as_of']} &nbsp;｜&nbsp; SPY ${D['spy_price']} &nbsp;｜&nbsp; 200日均線 ${D['spy_200ma_val']} (+{D['spy_vs_200ma']}%，牛市確立)</span>", unsafe_allow_html=True)
-with col_refresh:
-    if st.button("🔄 更新數據", use_container_width=True):
-        st.cache_data.clear()
-        st.rerun()
-st.markdown("---")
-# ── Overall ──────────────────────────────────────────────────────
-ov_map = {
-    'green':  ('無否決訊號',
-               '核心壓力指標全數安靜。能否進場／加碼由個股觸發與領頭股燈號決定，見下方「進場許可」。'),
-    'yellow': ('單一核心指標亮燈 — 情境警示，不構成否決', ''),
-    'red':    ('壓力否決成立 — AND 組合觸發',
-               'CME 與防禦輪動／小型股弱勢同時亮。回測：此時新進場 EV 由 +15% 轉負、跌 5% 機率翻倍。'
-               '動作：<b>不開新倉、不加碼</b>；既有持倉交給停損，不預先賣出（提前減碼已驗證負 EV）。'),
-}
-ov_title, ov_desc = ov_map[overall]
-st.markdown(f"""
-<div class="overall-{overall}" style="margin-bottom:14px">
-  <div class="ov-{overall}-title">{'🟢' if overall=='green' else '🟡' if overall=='yellow' else '🔴'} &nbsp;{ov_title}</div>
-  {f'<div style="color:#94a3b8;font-size:1.12rem;margin-top:6px">{ov_desc}</div>' if ov_desc else ''}
-</div>
-""", unsafe_allow_html=True)
-# ── Combo panel ──────────────────────────────────────────────────
-st.markdown(f'<div class="section-hdr">關鍵信號組合（含近 {RECENT_DAYS} 天觸發紀錄）</div>', unsafe_allow_html=True)
-combos = [
-    (combo1, "66.7%", "3.08x", "CME +5~8%  ＋  IWM/SPY 60日 <−5%", "最強組合，下跌>5%機率 66.7%（n=45）；Permutation test p<0.001，95% CI 52~79%"),
-    (combo2, "54.3%", "2.50x", "CME +5~8%  ＋  防禦輪動 XLP/XLY >1%", "樣本最充足組合（n=129），超過五成下跌機率"),
-    (combo3, "46.2%", "3.05x", "CME +5~8%  ＋  IWM/SPY 60日 <−3%  ＋  防禦輪動 XLP/XLY >1%", "三核心同步觸發，下跌>5%機率 46.2%（n=39，2016後）；Permutation test p<0.001，95% CI 32~61%"),
-]
-for k, (active, prob, lift, title, desc) in enumerate(combos, start=1):
-    hist = COMBO_HIST.get(k, [])
-    recent = (not active) and len(hist) > 0
-    if active:
-        cls, pc, tc, dc = "combo-active", "#a5b4fc", "#c7d2fe", "#818cf8"
-        badge = '<span style="background:#312e81;color:#a5b4fc;padding:2px 8px;border-radius:10px;font-size:0.9rem;font-weight:700">觸發中</span>'
-    elif recent:
-        cls, pc, tc, dc = "combo-recent", "#fbbf24", "#fde68a", "#d6a54a"
-        badge = '<span style="background:#451a03;color:#fbbf24;padding:2px 8px;border-radius:10px;font-size:0.9rem;font-weight:700">近半月曾觸發</span>'
-    else:
-        cls, pc, tc, dc = "combo-inactive", "#475569", "#475569", "#334155"
-        badge = '<span style="background:#1e293b;color:#475569;padding:2px 8px;border-radius:10px;font-size:0.9rem">未觸發</span>'
-    if hist:
-        _d = "、".join(pd.Timestamp(x).strftime("%m/%d") for x in hist)
-        hist_line = (f'<div style="font-size:0.9rem;color:{pc};margin-top:4px;font-weight:600">'
-                     f'近 {RECENT_DAYS} 天觸發 {len(hist)} 天：{_d}</div>')
-    else:
-        hist_line = ""
-    # 單行 HTML：Markdown 遇到空行或 4 格縮排會把後面的 HTML 當成程式碼區塊印出來
-    _html = (f'<div class="{cls}"><div style="display:flex;align-items:center;gap:12px">'
-             f'<span style="font-size:1.21rem;font-weight:700;color:{pc};width:50px">{prob}</span>'
-             f'<div style="flex:1">'
-             f'<div style="font-size:0.9rem;font-weight:600;color:{tc}">{title}</div>'
-             f'<div style="font-size:0.9rem;color:{dc};margin-top:2px">{desc}</div>'
-             f'{hist_line}</div>{badge}</div></div>')
-    st.markdown(_html, unsafe_allow_html=True)
-st.markdown("<div style='margin-bottom:10px'></div>", unsafe_allow_html=True)
-# ── Core indicators ───────────────────────────────────────────────
-st.markdown('<div class="section-hdr">核心預警指標（否決燈 · 需 AND 組合才否決）</div>', unsafe_allow_html=True)
-c1, c2, c3 = st.columns(3)
-cme_v = D['cme_excess_10d']
-with c1:
-    desc = (f"CME跑贏SPY {cme_v}%，警示區間（單獨倍率僅1.10x，須配合IWM/SPY同時觸發才有力）" if st_cme in ('yellow','red')
-            else f"CME明顯跑輸（{cme_v}%），歷史看漲信號" if cme_v < -3
-            else f"CME相對報酬中性，無明顯信號")
-    card("CME超額報酬（10日）", fmt(cme_v), st_cme, desc, D['cme_series'], inv=True,
-         lift="1.41x（單獨）/ 3.08x（+IWM）", note="否決燈 · 需與防禦輪動或小型股同亮")
-xl_v = D['xlp_xly_20d']
-with c2:
-    if st_xlp in ('yellow','red') and not combo2:
-        desc = (f"防禦輪動 {xl_v}%，但 CME 未同亮 → 單燈情境、不否決。"
-                f"回測：單獨此燈亮時 SPY 一個月 +1.83%／勝率 73%（爬憂慮之牆），不是離場訊號")
-    elif st_xlp in ('yellow','red') and combo2:
-        desc = f"防禦輪動 {xl_v}% 且 CME 同亮 → 訊號1 成立，否決新倉"
-    else:
-        desc = f"景氣循環領先（{fmt(xl_v)}），市場情緒偏進取"
-    card("防禦輪動 XLP/XLY（20日）", fmt(xl_v), st_xlp, desc, D['xlp_series'], inv=True,
-         lift="2.50x", note="否決燈 · 需與 CME 同亮")
-iwm_v = D['iwm_spy_60d']
-with c3:
-    desc = (f"小型股60日跑輸大型股 {abs(iwm_v)}%，風險偏好惡化" if st_iwm=='red'
-            else f"小型股相對弱勢（{iwm_v}%），需觀察" if st_iwm=='yellow'
-            else f"小型股同步（{fmt(iwm_v)}），風險偏好正常")
-    card("IWM/SPY 小型股（60日）", fmt(iwm_v), st_iwm, desc, D['iwm_series'],
-         lift="1.55x", note="否決燈 · 需與 CME 同亮")
-# ── SPY 季線乖離率 ─────────────────────────────────────────────────
-if st_spy60 == 'yellow':
-    st.markdown(f'<div class="uvxy-warn">⚡ <b>SPY 季線乖離率示警</b>——距 EMA60 偏離 {fmt(D["spy_vs_60ma"])}，已超過 90 分位（+4.44%），留意過熱修正風險</div>', unsafe_allow_html=True)
-else:
-    st.markdown(f'<div class="uvxy-ok">SPY 季線乖離率：正常（距 EMA60 {fmt(D["spy_vs_60ma"])}，低於 90 分位 +4.44%）</div>', unsafe_allow_html=True)
-y1, y2, y3, y4 = st.columns(4)
-with y1:
-    s60v = D['spy_vs_60ma']
-    desc = (f"SPY 大幅超買，距季線 {s60v}%，歷史修正風險升高" if st_spy60=='red' and s60v>0
-            else f"SPY 跌破季線 {abs(s60v)}%，短線走弱" if st_spy60=='red' and s60v<0
-            else f"SPY 偏離季線 {fmt(s60v)}，留意過熱" if st_spy60=='yellow' and s60v>0
-            else f"SPY 偏離季線 {fmt(s60v)}，接近季線支撐" if st_spy60=='yellow' and s60v<0
-            else f"SPY 距季線 {fmt(s60v)}，位置健康（季線 ${D['spy_60ma_val']}）")
-    card("SPY 季線乖離率（EMA 60）", fmt(s60v), st_spy60, desc, D['spy60_series'])
-with y2:
-    vmv = D['vix_vs_ma20']
-    desc = (f"VIX 漲破 MA20，偏離 {fmt(vmv)}，恐慌情緒升溫" if st_vixma20 == 'yellow'
-            else f"VIX 低於 MA20（{fmt(vmv)}），恐慌情緒平穩（MA20：{D['vix_ma20_val']}）")
-    card("VIX 距 MA20", fmt(vmv), st_vixma20, desc, D['vix_ma20_series'], inv=True)
-with y3:
-    _dev_now   = D['spy_vs_60ma']
-    _vix_now   = D['vix']
-    _above260  = D['spy_vs_260ma'] > 0
-    _wr_row    = lookup_winrate(_dev_now, _vix_now)
-    _wr_row_20 = lookup_winrate_20d(_dev_now, _vix_now)
-    _dev_bkt   = _dev_bucket(_dev_now)
-    _vix_bkt   = _vix_bucket(_vix_now)
-    def _wr_color(wr):
-        if wr >= 90: return '#4ade80'
-        if wr >= 70: return '#86efac'
-        if wr >= 60: return '#fb923c'
-        return '#f87171'
-    if _above260:
-        _all_wr_20 = [r['wr'] for r in _WR_TABLE_20D]
-        _all_wr_60 = [r['wr'] for r in _WR_TABLE]
-        def _percentile_in(wr, all_wrs):
-            return round(sum(1 for w in all_wrs if w <= wr) / len(all_wrs) * 100)
-        def _period_row(label, row, all_wrs):
-            if not row:
-                return (f"<div style='flex:1;opacity:0.4'>"
-                        f"<div style='font-size:0.9rem;color:#64748b'>{label}</div>"
-                        f"<div style='font-size:1.21rem;font-weight:700;color:#475569'>—</div></div>")
-            wc   = _wr_color(row['wr'])
-            pctl = _percentile_in(row['wr'], all_wrs)
-            pctl_col = '#4ade80' if pctl >= 75 else '#fbbf24' if pctl >= 50 else '#f87171'
-            return (f"<div style='flex:1'>"
-                    f"<div style='font-size:0.9rem;color:#64748b;margin-bottom:2px'>{label}</div>"
-                    f"<div style='font-size:1.37rem;font-weight:800;color:{wc}'>{row['wr']:.1f}%</div>"
-                    f"<div style='font-size:0.9rem;color:{pctl_col}'>P{pctl} 百分位</div>"
-                    f"<div style='font-size:0.9rem;color:#475569'>n={row['n']}</div></div>")
-        row1 = _period_row("1個月勝率", _wr_row_20, _all_wr_20)
-        row2 = _period_row("3個月勝率", _wr_row,    _all_wr_60)
-        border_col = _wr_color(_wr_row['wr']) if _wr_row else '#334155'
-        st.markdown(f"""
-        <div class="metric-card" style="border-color:{border_col}55">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
-            <span style="font-size:0.9rem;color:#94a3b8">進場勝率（EMA260 之上）</span>
-            <span style="background:#14532d;color:#4ade80;padding:2px 7px;border-radius:8px;font-size:0.9rem;font-weight:700">✓</span>
-          </div>
-          <div style="display:flex;gap:12px">{row1}{row2}</div>
-          <div class="desc-text" style="margin-top:6px">乖離率桶 {_dev_bkt} × VIX桶 {_vix_bkt}<br>資料期間 2000–2026，含存活者偏差</div>
-        </div>""", unsafe_allow_html=True)
-    elif not _above260:
-        st.markdown(f"""
-        <div class="metric-card card-red">
-          <div style="font-size:0.9rem;color:#94a3b8">進場勝率</div>
-          <div style="font-size:1.1rem;font-weight:700;color:#f87171;margin:4px 0 2px">年線以下，勝率不適用</div>
-          <div class="desc-text">SPY 位於 EMA260 下方 {fmt(D['spy_vs_260ma'])}，回測條件不成立</div>
-        </div>""", unsafe_allow_html=True)
-    else:
-        st.markdown(f"""
-        <div class="metric-card">
-          <div style="font-size:0.9rem;color:#94a3b8">進場勝率</div>
-          <div style="font-size:1.1rem;font-weight:700;color:#475569;margin:4px 0 2px">查無資料</div>
-          <div class="desc-text">乖離率桶 {_dev_bkt} × VIX桶 {_vix_bkt}</div>
-        </div>""", unsafe_allow_html=True)
-with y4:
-    if _above260 and (_wr_row or _wr_row_20):
-        def _ev_block(label, row):
-            if not row:
-                return (f"<div style='flex:1;opacity:0.4'>"
-                        f"<div style='font-size:0.9rem;color:#64748b'>{label}</div>"
-                        f"<div style='font-size:1.04rem;font-weight:700;color:#475569'>—</div></div>")
-            avg = row['avg']; wr = row['wr']; ev = round(wr/100*avg, 2)
-            ac = '#4ade80' if avg>0 else '#f87171'
-            ec = '#4ade80' if ev>0  else '#f87171'
-            return (f"<div style='flex:1'>"
-                    f"<div style='font-size:0.9rem;color:#64748b;margin-bottom:2px'>{label}</div>"
-                    f"<div style='font-size:0.9rem;color:#475569'>期望值</div>"
-                    f"<div style='font-size:1.26rem;font-weight:800;color:{ec}'>{'+' if ev>0 else ''}{ev:.2f}%</div>"
-                    f"<div style='font-size:0.9rem;color:#475569;margin-top:3px'>平均報酬</div>"
-                    f"<div style='font-size:1.26rem;font-weight:800;color:{ac}'>{'+' if avg>0 else ''}{avg:.2f}%</div>"
-                    f"</div>")
-        b1 = _ev_block("1個月", _wr_row_20)
-        b2 = _ev_block("3個月", _wr_row)
-        st.markdown(f"""
-        <div class="metric-card">
-          <div style="font-size:0.9rem;color:#94a3b8;margin-bottom:6px">期望值 &amp; 平均報酬</div>
-          <div style="display:flex;gap:12px">{b1}{b2}</div>
-          <div class="desc-text" style="margin-top:6px">期望值 = 勝率 × 平均報酬</div>
-        </div>""", unsafe_allow_html=True)
-    elif not _above260:
-        st.markdown("""
-        <div class="metric-card">
-          <div style="font-size:0.9rem;color:#94a3b8">期望值 &amp; 平均報酬</div>
-          <div style="font-size:1.1rem;font-weight:700;color:#475569;margin:6px 0 4px">—</div>
-          <div class="desc-text">年線以下，數據不適用</div>
-        </div>""", unsafe_allow_html=True)
-    else:
-        st.markdown("""
-        <div class="metric-card">
-          <div style="font-size:0.9rem;color:#94a3b8">期望值 &amp; 平均報酬</div>
-          <div style="font-size:1.1rem;font-weight:700;color:#475569;margin:6px 0 4px">查無資料</div>
-        </div>""", unsafe_allow_html=True)
-# ── 領頭股前哨 ────────────────────────────────────────────────────
-st.markdown('<div class="section-hdr">領頭股前哨（權值股隊形 · 不計入整體燈號）</div>', unsafe_allow_html=True)
-ldr_status = None
-L = None
+
+# ── 領頭股燈號（先算，頂列「進場狀態」要用）──
+ldr_status, L, ldr_err, _list_is_live = None, None, None, False
 try:
     _leader_list = fetch_leader_list()
     _list_is_live = tuple(_leader_list) != tuple(FALLBACK_LEADERS)
     L = fetch_leaders(_leader_list)
     # 兩級判定：紅 = 2% 緩衝後仍 ≤4/8（歷史上僅對應大型頭部）；黃 = 無緩衝 ≤4/8
     ldr_status = 'red' if L['h2'] <= 4 else 'yellow' if L['h0'] <= 4 else 'green'
-    spy_far_from_high = D['spy_dist_hi'] < -3.0
-    chips = "".join(
-        f'<span class="{"ldr-chip-up" if d["up0"] else "ldr-chip-down"}">'
-        f'{d["t"]} {"✓" if d["up0"] else "✗"} {d["dist"]:+.1f}%</span>'
-        for d in L['detail'])
-    if ldr_status == 'red':
-        ldr_title, ldr_desc = (
-            f"紅燈：隊形嚴重瓦解（無緩衝 {L['h0']}/{L['n']}，2%緩衝 {L['h2']}/{L['n']}）",
-            "2% 緩衝後仍過半破線——2016 年以來此狀態僅出現於 2022/1、2025/3、2026/3 三次大型頭部前。"
-            "建議執行部分減碼並準備避險，等待核心壓力訊號確認。")
-    elif ldr_status == 'yellow':
-        ldr_title, ldr_desc = (
-            f"黃燈：隊形出現裂痕（無緩衝 {L['h0']}/{L['n']} 站上 EMA60）",
-            "半數以上權值股跌破 EMA60 而指數仍在高位。回測（2016–2026 滾動權值名單）：此狀態下 60 日內"
-            "SPY 跌 5%+ 機率約 51%（基準 27%），誤報率約五成——對應動作：暫停新加碼、收緊移動停損。")
-    else:
-        ldr_title, ldr_desc = (
-            f"隊形完整（{L['h0']}/{L['n']} 站上 EMA60）",
-            "權值股中期趨勢健康，指數上漲有實質支撐。裂痕定義：無緩衝 ≤4 亮黃、2% 緩衝 ≤4 亮紅。")
-    if spy_far_from_high:
-        ldr_desc += f"　⚠ SPY 已距 252 日高 {D['spy_dist_hi']}%，前哨統計以高點附近為前提，此時參考壓力訊號為主。"
-    lc1, lc2 = st.columns([1.6, 1])
-    with lc1:
-        st.markdown(f"""
-        <div class="metric-card card-{ldr_status}">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <span style="font-size:0.9rem;color:#94a3b8">領頭股健康度（收盤 vs EMA60）
-              <span style="font-size:0.9rem;color:#6366f1;background:#1e1b4b;padding:1px 5px;border-radius:4px">
-              {'名單每日自動更新' if _list_is_live else '⚠ 使用備援名單'}</span></span>
-            {BADGE[ldr_status]}
-          </div>
-          <div class="{VAL_CLASS[ldr_status]}" style="margin:4px 0 6px">{ldr_title}</div>
-          <div style="margin-bottom:6px">{chips}</div>
-          <div class="desc-text">{ldr_desc}</div>
-        </div>
-        """, unsafe_allow_html=True)
-    with lc2:
-        # 方向標籤：10日均線近兩週變化
-        _d10 = L['delta10']
-        if _d10 <= -0.5:
-            dir_txt, dir_col = f"↘ 惡化中（10日均兩週 {_d10:+.1f} 檔）", '#f87171'
-        elif _d10 >= 0.5:
-            dir_txt, dir_col = f"↗ 修復中（10日均兩週 {_d10:+.1f} 檔）", '#4ade80'
-        else:
-            dir_txt, dir_col = f"→ 持平（10日均兩週 {_d10:+.1f} 檔）", '#94a3b8'
-        st.markdown(
-            f'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px">'
-            f'<span style="font-size:0.9rem;color:#475569">健康度近 60 日（灰＝每日 · 粗線＝10日均 · 虛線＝裂痕線）</span>'
-            f'<span style="font-size:0.9rem;font-weight:700;color:{dir_col}">{dir_txt}</span></div>',
-            unsafe_allow_html=True)
-        figL = go.Figure()
-        figL.add_trace(go.Scatter(
-            y=L['series'], mode='lines',
-            line=dict(color='#334155', width=1, shape='hv')))
-        figL.add_trace(go.Scatter(
-            y=L['ma_series'], mode='lines',
-            line=dict(color=dir_col, width=2.2)))
-        figL.add_hline(y=4, line=dict(color='#7f1d1d', width=1, dash='dot'))
-        figL.update_layout(
-            height=96, margin=dict(l=0, r=0, t=2, b=0),
-            paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)',
-            xaxis=dict(visible=False),
-            yaxis=dict(visible=False, range=[-0.3, L['n'] + 0.3]),
-            showlegend=False)
-        st.plotly_chart(figL, use_container_width=True,
-                        config={'displayModeBar': False}, key="chart_leaders")
 except Exception as _e:
-    st.markdown(f'<div class="uvxy-ok">領頭股前哨載入失敗（{_e}），不影響其他指標。</div>',
-                unsafe_allow_html=True)
+    ldr_err, L = _e, None
 
-# ── 進場許可總結：否決燈（AND）＋ 領頭股燈號（帶記憶）合成一個答案 ──
-st.markdown('<div class="section-hdr">進場許可（否決燈 × 領頭股燈號）</div>', unsafe_allow_html=True)
-if ldr_status is not None and L is not None:
+# ── 進場許可：否決燈（AND）＋ 領頭股燈號（帶記憶）合成一個答案 ──
+if ldr_status is not None:
     _d10 = L['delta10']
     if ldr_status == 'green':
         ldr_open, ldr_reason = True,  f"領頭股綠燈（{L['h0']}/{L['n']}）"
@@ -762,27 +517,336 @@ if ldr_status is not None and L is not None:
         ldr_open, ldr_reason = False, "修復黃（紅→黃）"
     else:
         ldr_open, ldr_reason = False, f"領頭股紅燈（{L['h0']}/{L['n']}）"
-
-    can_enter = ldr_open and not veto_active
-    if can_enter:
-        box_cls, title = 'overall-green', '🟢 可開新倉／可評估加碼'
-        body = (f"領頭股：{ldr_reason}。壓力否決：未成立。"
-                f"→ 進場與否回到個股觸發（創 63 日新高／合規加碼點）與 R、總曝險。")
+    if ldr_open and not veto_active:
+        entry = ('green', '可開新倉', '領頭股綠燈且無壓力否決，回到個股觸發與總曝險判斷')
     elif veto_active:
         _which = "、".join(x for x, ok in [("CME＋防禦輪動", combo2), ("CME＋小型股弱勢", combo1)] if ok)
-        box_cls, title = 'overall-red', '🔴 不開新倉、不加碼 — 壓力否決成立'
-        body = f"AND 組合觸發（{_which}）。持倉交給停損，不預先賣出。領頭股：{ldr_reason}。"
+        entry = ('red', '不開新倉、不加碼', f'壓力否決成立（{_which}），持倉交給停損')
     else:
-        box_cls, title = 'overall-yellow', '🟡 不開新倉 — 領頭股燈號未開門'
-        body = "只有綠燈才開新倉，等燈號回綠。"
-    st.markdown(f"""
-    <div class="{box_cls}" style="margin-bottom:14px">
-      <div style="font-size:1.16rem;font-weight:700;color:#e2e8f0">{title}</div>
-      <div style="color:#94a3b8;font-size:0.9rem;margin-top:6px">{body}</div>
-    </div>""", unsafe_allow_html=True)
+        entry = ('yellow', '不開新倉', f'{ldr_reason}，只有綠燈才開新倉，等燈號回綠')
 else:
-    st.markdown('<div class="uvxy-ok">領頭股資料未載入，無法合成進場許可；請以壓力否決與個股觸發判斷。</div>',
-                unsafe_allow_html=True)
+    entry = ('gray', '無法判定', '領頭股資料未載入，請以壓力否決與個股觸發判斷')
+
+# ── 配色 ──
+C = {'green': '#4ade80', 'yellow': '#facc15', 'red': '#f87171', 'gray': '#94a3b8'}
+ZONE = {'green': '正常區間', 'yellow': '留意區間', 'red': '警示區間'}
+SVG_CHECK = ('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+             'stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>')
+
+def svg(paths, color, size=26):
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round">{paths}</svg>')
+
+def pressure(x, calm, yel, red=None):
+    """把指標讀數換算成 0~1 的「壓力刻度」：calm→0、留意門檻→0.6、警示門檻→0.85。只用來畫進度條。"""
+    top = red if red is not None else yel + (yel - calm) * 0.5
+    if x <= yel:
+        p = 0.6 * (x - calm) / (yel - calm)
+    elif x <= top:
+        p = 0.6 + 0.25 * (x - yel) / (top - yel)
+    else:
+        p = 0.85 + 0.15 * min((x - top) / (top - yel), 1)
+    return max(0.03, min(1.0, p))
+
+# ── 頂列 ─────────────────────────────────────────────────────────
+_up200 = D['spy_vs_200ma'] >= 0
+_ec, _et, _ = entry
+top_l, top_r = st.columns([7, 1], vertical_alignment="center")
+with top_l:
+    html(f"""
+    <div class="dz-top">
+      <span class="dz-sym">SPY</span><span class="dz-px">${D['spy_price']:,.2f}</span>
+      <span class="dz-meta">200日均線 <b style="color:{C['green'] if _up200 else C['red']}">${D['spy_200ma_val']:,.2f}
+        ({fmt(D['spy_vs_200ma'])})</b></span>
+      <span class="dz-sep"></span>
+      <span class="dz-tag" style="color:{C['green'] if _up200 else C['red']}">{'牛市確立' if _up200 else '跌破年線'}</span>
+      <span class="dz-sep"></span>
+      <span class="dz-meta">數據時間 &nbsp;{D['as_of']}</span>
+      <span style="flex:1"></span>
+      <span class="dz-pill" style="color:{C[_ec]}"><span class="dz-dot"></span>{_et}</span>
+    </div>""")
+with top_r:
+    if st.button("🔄 更新數據", use_container_width=True):
+        st.cache_data.clear()
+        st.rerun()
+
+# ── 主面板：總體狀態／進場狀態／五大壓力指標 ──────────────────────
+ov_map = {
+    'green':  ('壓力平穩', '核心壓力指標全數安靜，無否決訊號', '無否決訊號', SVG_CHECK),
+    'yellow': ('單燈警示', '單一核心指標亮燈：情境警示，不構成否決', '單燈警示 · 不否決', '⚠'),
+    'red':    ('壓力否決', 'CME 與防禦輪動／小型股弱勢同時亮燈（AND 組合觸發）', '否決成立', '⛔'),
+}
+ov_title, ov_sub, ov_flag, ov_icon = ov_map[overall]
+
+IND = [
+    # (標題, 讀數, 燈號, 壓力刻度, 圖示 SVG, 圖示色)
+    ("CME 超額報酬", D['cme_excess_10d'], st_cme,
+     pressure(D['cme_excess_10d'], -5, 5, 8),
+     '<path d="M4 20V10M10 20V14M16 20V8M22 20H2"/><path d="M4 7l5-3 4 4 7-5"/><path d="M16 3h4v4"/>', '#22c55e'),
+    ("防禦輪動 XLP/XLY", D['xlp_xly_20d'], st_xlp,
+     pressure(D['xlp_xly_20d'], -3, 1, 2),
+     '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>', '#60a5fa'),
+    ("IWM/SPY", D['iwm_spy_60d'], st_iwm,
+     pressure(-D['iwm_spy_60d'], -5, 3, 5),
+     '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/>'
+     '<circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.7 5 5.8"/>', '#a78bfa'),
+    ("SPY 季線乖離", D['spy_vs_60ma'], st_spy60,
+     max(pressure(D['spy_vs_60ma'], 0, 4.44), pressure(-D['spy_vs_60ma'], 0, 5)),
+     '<rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 15l3.5-4 3 2.5L18 8"/>', '#fb923c'),
+    ("VIX 距 MA20", D['vix_vs_ma20'], st_vixma20,
+     pressure(D['vix_vs_ma20'], -20, 0),
+     '<path d="M2 12h4l2.5-6 4.5 12 2.5-6H22"/>', '#2dd4bf'),
+]
+_cards = []
+for title, v, s, p, ico, icol in IND:
+    _cards.append(f"""
+    <div class="dz-card">
+      <div class="dz-ind">
+        <div class="dz-ico" style="border-color:{icol}88;background:{icol}1f">{svg(ico, icol)}</div>
+        <div style="min-width:0">
+          <div class="dz-ind-t">{title}</div>
+          <div class="dz-ind-v" style="color:{C[s]}">{fmt(v)}</div>
+          <div class="dz-ind-s">{ZONE[s]}</div>
+        </div>
+      </div>
+      <div class="dz-bar" title="壓力刻度：刻線＝留意門檻，越長越接近警示">
+        <i style="width:{p*100:.0f}%;background:{C[s]}"></i><b style="left:60%"></b>
+      </div>
+    </div>""")
+
+html(f"""
+<div class="dz-panel">
+  <div class="dz-phd">
+    <span class="dz-h1">📊 大盤壓力儀表板</span>
+    <span class="dz-flag" style="color:{C[overall]}">{ov_flag} {ov_icon}</span>
+  </div>
+  <div class="dz-status">
+    <div><div class="dz-lbl">總體狀態</div>
+      <div class="dz-big" style="color:{C[overall]}">{ov_title}</div>
+      <div class="dz-sub">{ov_sub}</div></div>
+    <div><div class="dz-lbl">進場狀態</div>
+      <div class="dz-big" style="color:{C[entry[0]]}">{entry[1]}</div>
+      <div class="dz-sub">{entry[2]}</div></div>
+  </div>
+  <div class="dz-body">
+    <div class="dz-h2">五大壓力指標（當前讀數）</div>
+    <div class="dz-g5">{''.join(_cards)}</div>
+  </div>
+</div>""")
+
+with st.expander("五大指標說明與 60 日走勢"):
+    cme_v, xl_v, iwm_v = D['cme_excess_10d'], D['xlp_xly_20d'], D['iwm_spy_60d']
+    s60v, vmv = D['spy_vs_60ma'], D['vix_vs_ma20']
+    _desc = [
+        ("CME 超額報酬（10日）",
+         (f"CME跑贏SPY {cme_v}%，警示區間（單獨倍率僅1.10x，須配合IWM/SPY同時觸發才有力）" if st_cme in ('yellow','red')
+          else f"CME明顯跑輸（{cme_v}%），歷史看漲信號" if cme_v < -3
+          else "CME相對報酬中性，無明顯信號"),
+         "實證倍率 1.41x（單獨）/ 3.08x（+IWM）· 否決燈，需與防禦輪動或小型股同亮", D['cme_series'], st_cme),
+        ("防禦輪動 XLP/XLY（20日）",
+         (f"防禦輪動 {xl_v}%，但 CME 未同亮 → 單燈情境、不否決。回測：單獨此燈亮時 SPY 一個月 +1.83%／勝率 73%（爬憂慮之牆），不是離場訊號"
+          if st_xlp in ('yellow','red') and not combo2
+          else f"防禦輪動 {xl_v}% 且 CME 同亮 → 訊號1 成立，否決新倉" if st_xlp in ('yellow','red')
+          else f"景氣循環領先（{fmt(xl_v)}），市場情緒偏進取"),
+         "實證倍率 2.50x · 否決燈，需與 CME 同亮", D['xlp_series'], st_xlp),
+        ("IWM/SPY 小型股（60日）",
+         (f"小型股60日跑輸大型股 {abs(iwm_v)}%，風險偏好惡化" if st_iwm == 'red'
+          else f"小型股相對弱勢（{iwm_v}%），需觀察" if st_iwm == 'yellow'
+          else f"小型股同步（{fmt(iwm_v)}），風險偏好正常"),
+         "實證倍率 1.55x · 否決燈，需與 CME 同亮", D['iwm_series'], st_iwm),
+        ("SPY 季線乖離率（EMA 60）",
+         (f"SPY 偏離季線 {fmt(s60v)}，已超過 90 分位（+4.44%），留意過熱修正風險" if st_spy60 == 'yellow' and s60v > 0
+          else f"SPY 跌破季線 {fmt(s60v)}，短線走弱" if st_spy60 == 'yellow'
+          else f"SPY 距季線 {fmt(s60v)}，位置健康（季線 ${D['spy_60ma_val']}，90 分位 +4.44%）"),
+         "情境指標，不參與否決", D['spy60_series'], st_spy60),
+        ("VIX 距 MA20",
+         (f"VIX 漲破 MA20，偏離 {fmt(vmv)}，恐慌情緒升溫" if st_vixma20 == 'yellow'
+          else f"VIX 低於 MA20（{fmt(vmv)}），恐慌情緒平穩（MA20：{D['vix_ma20_val']}）"),
+         "情境指標，不參與否決", D['vix_ma20_series'], st_vixma20),
+    ]
+    _cols = st.columns(5)
+    for i, (col, (t, d, note, series, s)) in enumerate(zip(_cols, _desc)):
+        with col:
+            html(f'<div style="font-weight:700;color:#e2e8f0">{t}</div>'
+                 f'<div style="color:#94a3b8;font-size:0.92rem;line-height:1.55;margin:4px 0">{d}</div>'
+                 f'<div style="color:#64748b;font-size:0.85rem">{note}</div>')
+            st.plotly_chart(sparkline(series, color_for('', s)), use_container_width=True,
+                            config={'displayModeBar': False}, key=f"spark_{i}")
+    st.caption("進度條＝壓力刻度：讀數越接近警示門檻越長，灰色刻線為「留意」門檻。"
+               "只有 CME 與防禦輪動／小型股「同時」亮燈（AND 組合）才構成否決。")
+
+# ── 關鍵訊號組合機率 ＋ 領先股票健康度 ───────────────────────────
+combos = [
+    (combo1, 66.7, "3.08x", "CME＋小型股弱勢", "CME +5~8%  ＋  IWM/SPY 60日 &lt;−5%",
+     "最強組合，下跌>5%機率 66.7%（n=45）；Permutation test p<0.001，95% CI 52~79%"),
+    (combo2, 54.3, "2.50x", "CME＋防禦輪動", "CME +5~8%  ＋  防禦輪動 XLP/XLY >1%",
+     "樣本最充足組合（n=129），超過五成下跌機率"),
+    (combo3, 46.2, "3.05x", "三核心同步", "CME +5~8%  ＋  IWM/SPY 60日 &lt;−3%  ＋  防禦輪動 XLP/XLY >1%",
+     "三核心同步觸發，下跌>5%機率 46.2%（n=39，2016後）；Permutation test p<0.001，95% CI 32~61%"),
+]
+cl, cr = st.columns([1.25, 1])
+with cl:
+    _cc = []
+    for k, (active, prob, lift, name, cond, desc) in enumerate(combos, start=1):
+        hist = COMBO_HIST.get(k, [])
+        if active:
+            rc, foot = C['red'], f'<b style="color:{C["red"]}">● 觸發中</b>'
+        elif hist:
+            rc, foot = C['yellow'], f'近 {RECENT_DAYS} 天觸發 <b style="color:{C["yellow"]}">{len(hist)} 天</b>'
+        else:
+            rc, foot = '#64748b', f'近 {RECENT_DAYS} 天 <b style="color:#94a3b8">未觸發</b>'
+        _cc.append(f"""
+        <div class="dz-card">
+          <div class="dz-combo">
+            <div class="dz-ring" style="background:conic-gradient({rc} {prob}%, #253244 0)"><div></div></div>
+            <div style="min-width:0">
+              <div class="dz-prob" style="color:{rc}">{prob:.1f}<small>%</small></div>
+              <div class="dz-cnote" style="white-space:nowrap">下跌&gt;5%機率</div>
+            </div>
+          </div>
+          <div class="dz-cname" style="margin-top:8px">{name}</div>
+          <div class="dz-cfoot">{foot}</div>
+        </div>""")
+    html(f"""
+    <div class="dz-panel"><div class="dz-body">
+      <div class="dz-h2">關鍵訊號組合機率</div>
+      <div class="dz-g3">{''.join(_cc)}</div>
+    </div></div>""")
+    with st.expander("組合條件與觸發日期"):
+        for k, (active, prob, lift, name, cond, desc) in enumerate(combos, start=1):
+            hist = COMBO_HIST.get(k, [])
+            _d = "、".join(pd.Timestamp(x).strftime("%m/%d") for x in hist) if hist else "無"
+            html(f'<div style="margin-bottom:10px"><b style="color:#e2e8f0">{name}</b>'
+                 f'<span style="color:#64748b">　{cond}</span>'
+                 f'<div style="color:#94a3b8;font-size:0.92rem">{desc}；實證倍率 {lift}</div>'
+                 f'<div style="color:#94a3b8;font-size:0.92rem">近 {RECENT_DAYS} 天觸發日：{_d}</div></div>')
+        st.caption("圓環＝歷史上該組合觸發後的下跌 >5% 機率。紅＝今天觸發中、黃＝近半月曾觸發、灰＝未觸發。"
+                   "否決只看今天，近半月紀錄只是提醒。")
+
+with cr:
+    if L is not None:
+        _chips = "".join(
+            f'<div class="dz-chip"><div class="t">{d["t"]}</div>'
+            f'<div class="m" style="color:{C["green"] if d["up0"] else C["red"]}">{"✓" if d["up0"] else "✗"}</div>'
+            f'<div class="d" style="color:{C["green"] if d["up0"] else C["red"]}">{d["dist"]:+.1f}%</div></div>'
+            for d in L['detail'])
+        _d10 = L['delta10']
+        if _d10 <= -0.5:
+            dir_txt, dir_col = f"↘ 惡化中（10日均兩週 {_d10:+.1f} 檔）", C['red']
+        elif _d10 >= 0.5:
+            dir_txt, dir_col = f"↗ 修復中（10日均兩週 {_d10:+.1f} 檔）", C['green']
+        else:
+            dir_txt, dir_col = f"→ 持平（10日均兩週 {_d10:+.1f} 檔）", C['gray']
+        _lt = {'green': ('✓', '綠燈', '隊形完整'), 'yellow': ('⚠', '黃燈', '隊形出現裂痕'),
+               'red': ('⛔', '紅燈', '隊形嚴重瓦解')}[ldr_status]
+        html(f"""
+        <div class="dz-panel"><div class="dz-body">
+          <div class="dz-h2" style="justify-content:space-between">
+            <span>領先股票健康度 <span title="收盤價 vs EMA60。無緩衝 ≤4 檔亮黃燈、跌破 2% 緩衝 ≤4 檔亮紅燈"
+              style="color:#94a3b8;cursor:help">ⓘ</span></span>
+            <span style="font-size:0.85rem;font-weight:500;color:#64748b">
+              {'名單每日自動更新' if _list_is_live else '⚠ 使用備援名單'}</span>
+          </div>
+          <div class="dz-g4">{_chips}</div>
+          <div class="dz-note">
+            <b style="color:{C[ldr_status]}">{_lt[0]} 整體狀態：{_lt[1]}</b>
+            <span>{_lt[2]}（{L['h0']}/{L['n']} 站上 EMA60）</span>
+            <span style="color:{dir_col}">{dir_txt}</span>
+          </div>
+        </div></div>""")
+        with st.expander("領頭股燈號說明與近 60 日走勢"):
+            if ldr_status == 'red':
+                ldr_desc = (f"2% 緩衝後仍過半破線（{L['h2']}/{L['n']}）——2016 年以來此狀態僅出現於 2022/1、2025/3、2026/3 "
+                            "三次大型頭部前。建議執行部分減碼並準備避險，等待核心壓力訊號確認。")
+            elif ldr_status == 'yellow':
+                ldr_desc = ("半數以上權值股跌破 EMA60 而指數仍在高位。回測（2016–2026 滾動權值名單）：此狀態下 60 日內"
+                            "SPY 跌 5%+ 機率約 51%（基準 27%），誤報率約五成——對應動作：暫停新加碼、收緊移動停損。")
+            else:
+                ldr_desc = "權值股中期趨勢健康，指數上漲有實質支撐。裂痕定義：無緩衝 ≤4 亮黃、2% 緩衝 ≤4 亮紅。"
+            if D['spy_dist_hi'] < -3.0:
+                ldr_desc += f"　⚠ SPY 已距 252 日高 {D['spy_dist_hi']}%，前哨統計以高點附近為前提，此時參考壓力訊號為主。"
+            html(f'<div style="color:#94a3b8;font-size:0.92rem;line-height:1.6">{ldr_desc}</div>'
+                 f'<div style="color:#64748b;font-size:0.85rem;margin-top:8px">'
+                 f'站上 EMA60 檔數，近 60 日（灰＝每日 · 粗線＝10日均 · 虛線＝裂痕線）</div>')
+            figL = go.Figure()
+            figL.add_trace(go.Scatter(y=L['series'], mode='lines', line=dict(color='#334155', width=1, shape='hv')))
+            figL.add_trace(go.Scatter(y=L['ma_series'], mode='lines', line=dict(color=dir_col, width=2.2)))
+            figL.add_hline(y=4, line=dict(color='#7f1d1d', width=1, dash='dot'))
+            figL.update_layout(
+                height=120, margin=dict(l=0, r=0, t=2, b=0),
+                paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)',
+                xaxis=dict(visible=False), yaxis=dict(visible=False, range=[-0.3, L['n'] + 0.3]),
+                showlegend=False)
+            st.plotly_chart(figL, use_container_width=True, config={'displayModeBar': False}, key="chart_leaders")
+            st.caption("領頭股＝S&P 500 市值前 8 大（每日自動更新），不計入壓力燈號，但決定能否開新倉。")
+    else:
+        html(f"""<div class="dz-panel"><div class="dz-body"><div class="dz-h2">領先股票健康度</div>
+             <div class="dz-sub">領頭股資料載入失敗（{ldr_err}），不影響其他指標。</div></div></div>""")
+
+# ── 勝率表現 ＋ 期望值表現 ───────────────────────────────────────
+_dev_now, _vix_now = D['spy_vs_60ma'], D['vix']
+_above260 = D['spy_vs_260ma'] > 0
+_wr_row, _wr_row_20 = lookup_winrate(_dev_now, _vix_now), lookup_winrate_20d(_dev_now, _vix_now)
+_dev_bkt, _vix_bkt = _dev_bucket(_dev_now), _vix_bucket(_vix_now)
+
+def _wr_color(wr):
+    if wr >= 70: return C['green']
+    if wr >= 60: return '#fb923c'
+    return C['red']
+
+def _wr_kpi(label, row):
+    if not _above260 or not row:
+        return (f'<div class="dz-kpi"><div class="dz-kpi-l">{label}</div>'
+                f'<div class="dz-kpi-v" style="color:#475569">—</div>'
+                f'<div class="dz-kpi-s">{"年線以下不適用" if not _above260 else "查無資料"}</div></div>')
+    wc = _wr_color(row['wr'])
+    return (f'<div class="dz-kpi"><div class="dz-kpi-l">{label}</div>'
+            f'<div class="dz-kpi-v" style="color:{wc}">{row["wr"]:.1f}%</div>'
+            f'<div class="dz-bar"><i style="width:{row["wr"]:.0f}%;background:{wc}"></i></div>'
+            f'<div class="dz-scale"><span>0%</span><span>100%</span></div></div>')
+
+def _ev_kpi(label, row):
+    if not _above260 or not row:
+        return (f'<div class="dz-kpi"><div class="dz-kpi-l">{label}</div>'
+                f'<div class="dz-kpi-v" style="color:#475569">—</div>'
+                f'<div class="dz-kpi-s">{"年線以下不適用" if not _above260 else "查無資料"}</div></div>')
+    ev = round(row['wr'] / 100 * row['avg'], 2)
+    ec = C['green'] if ev > 0 else C['red']
+    return (f'<div class="dz-kpi"><div class="dz-kpi-l">{label}</div>'
+            f'<div class="dz-kpi-v" style="color:{ec}">{ev:+.2f}%</div>'
+            f'<div class="dz-kpi-s">平均報酬 {row["avg"]:+.2f}%</div></div>')
+
+html(f"""
+<div class="dz-g2">
+  <div class="dz-panel"><div class="dz-body">
+    <div class="dz-h2">🎯 勝率表現</div>
+    <div class="dz-pair">{_wr_kpi("1個月勝率", _wr_row_20)}{_wr_kpi("3個月勝率", _wr_row)}</div>
+  </div></div>
+  <div class="dz-panel"><div class="dz-body">
+    <div class="dz-h2">📈 期望值表現</div>
+    <div class="dz-pair">{_ev_kpi("1個月期望值", _wr_row_20)}{_ev_kpi("3個月期望值", _wr_row)}</div>
+  </div></div>
+</div>""")
+
+with st.expander("勝率與期望值的計算依據"):
+    if _above260:
+        _all20 = [r['wr'] for r in _WR_TABLE_20D]
+        _all60 = [r['wr'] for r in _WR_TABLE]
+        def _pct(wr, allw):
+            return round(sum(1 for w in allw if w <= wr) / len(allw) * 100)
+        _lines = []
+        for lbl, row, allw in [("1個月", _wr_row_20, _all20), ("3個月", _wr_row, _all60)]:
+            if row:
+                _lines.append(f"<li><b>{lbl}</b>：勝率 {row['wr']:.1f}%（全表 P{_pct(row['wr'], allw)} 百分位）、"
+                              f"平均報酬 {row['avg']:+.2f}%、樣本 n={row['n']}</li>")
+            else:
+                _lines.append(f"<li><b>{lbl}</b>：此組合查無資料</li>")
+        html(f'<div style="color:#94a3b8;font-size:0.95rem">目前條件：SPY 季線乖離 {fmt(_dev_now)}（桶 {_dev_bkt}）'
+             f' × VIX {_vix_now}（桶 {_vix_bkt}），SPY 位於 EMA260 之上。<ul>{"".join(_lines)}</ul></div>')
+    else:
+        html(f'<div style="color:#94a3b8;font-size:0.95rem">SPY 位於 EMA260 下方 {fmt(D["spy_vs_260ma"])}，'
+             f'回測條件不成立，勝率與期望值不適用。</div>')
+    st.caption("期望值 = 勝率 × 平均報酬。資料期間 2000–2026、SPY 位於年線（EMA260）之上，含存活者偏差。")
 
 # ── 廣度分歧觀察（2026-11-04 新增：純觀察，不改變任何進場規則）──
 #   問題意識：燈號只看八大權值股。若 AI 泡沫破裂、八大持續崩而市場其餘部分仍健康，
@@ -792,7 +856,6 @@ else:
 #     且被擋的 8 次有 6 次事後是虧損；NVR +13.4R、LEN +7.8R 等大贏家全在開門日觸發。
 #   回測也顯示把等權指數加進閘門（OR／AND／取代）年化 6.4~7.9%，全在雜訊內。
 #   結論：不改規則，只在這裡顯示指標，真的出現結構性分歧時由人判斷。
-st.markdown('<div class="section-hdr">廣度分歧觀察（純觀察 · 不影響進場規則）</div>', unsafe_allow_html=True)
 try:
     _rsp = D.get('rsp_spy_60d')
     _hist = (L or {}).get('hist') or []
@@ -806,43 +869,34 @@ try:
     _n60 = max(len(_hist[-60:]), 1)
     # 分歧：燈號關門，但等權相對大盤 60 日沒有走弱
     _diverge = (_streak > 0) and (_rsp is not None) and (_rsp > -3)
-    _sc = "#f87171" if _streak >= 60 else ("#fbbf24" if _streak >= 20 else "#4ade80")
-    _dc = "#fbbf24" if _diverge else "#475569"
-    b1, b2, b3 = st.columns(3)
-    b1.metric("連續關門天數", f"{_streak} 日",
-              "2000–2003 網路泡沫最長 102 日" if _streak < 102 else "已超過 2000–2003 的紀錄",
-              delta_color="off")
-    b2.metric("近 60 日關門比例", f"{_closed_60 / _n60 * 100:.0f}%",
-              "2000–2003 泡沫期為 60%", delta_color="off")
-    b3.metric("等權 RSP/SPY 60 日", f"{_rsp:+.1f}%" if _rsp is not None else "—",
-              "> −3% 代表廣度仍健康", delta_color="off")
-    if _diverge and _streak >= 20:
-        _msg = (f"⚠️ <b>疑似結構性分歧</b>：燈號已連續關門 {_streak} 日，但等權指數相對大盤 60 日為 "
-                f"{_rsp:+.1f}%，廣度並未同步走弱。這是 2000–2003 式的輪動形狀——八大崩、其餘類股照漲。"
-                f"規則不會自動放行；請自行以質化判斷是否有系統外的例外處理，並記錄在兩套帳裡。")
-        _bg, _bd, _fg = "#1c1500", "#d97706", "#fde68a"
-    elif _diverge:
-        _msg = (f"燈號關門 {_streak} 日，等權相對大盤 {_rsp:+.1f}%（未走弱）。短期分歧很常見"
-                f"（2015 年以來佔所有關門日 36%），回測顯示這類日子之後市場表現略優於平均，"
-                f"但不足以改規則。連續關門達 20 日以上才值得特別留意。")
-        _bg, _bd, _fg = "#111827", "#1e293b", "#94a3b8"
-    else:
-        _msg = ("目前沒有廣度分歧：燈號與等權指數方向一致。此區塊只在「燈號關門但等權仍健康」時才有意義。")
-        _bg, _bd, _fg = "#111827", "#1e293b", "#475569"
-    st.markdown(f"<div style='background:{_bg};border:1px solid {_bd};border-radius:8px;"
-                f"padding:10px 16px;color:{_fg};font-size:0.9rem;line-height:1.7'>{_msg}</div>",
-                unsafe_allow_html=True)
+    _alert = _diverge and _streak >= 20
+    with st.expander(("⚠️ " if _alert else "") + "廣度分歧觀察（純觀察 · 不影響進場規則）", expanded=_alert):
+        b1, b2, b3 = st.columns(3)
+        b1.metric("連續關門天數", f"{_streak} 日",
+                  "2000–2003 網路泡沫最長 102 日" if _streak < 102 else "已超過 2000–2003 的紀錄",
+                  delta_color="off")
+        b2.metric("近 60 日關門比例", f"{_closed_60 / _n60 * 100:.0f}%",
+                  "2000–2003 泡沫期為 60%", delta_color="off")
+        b3.metric("等權 RSP/SPY 60 日", f"{_rsp:+.1f}%" if _rsp is not None else "—",
+                  "> −3% 代表廣度仍健康", delta_color="off")
+        if _alert:
+            _msg = (f"⚠️ <b>疑似結構性分歧</b>：燈號已連續關門 {_streak} 日，但等權指數相對大盤 60 日為 "
+                    f"{_rsp:+.1f}%，廣度並未同步走弱。這是 2000–2003 式的輪動形狀——八大崩、其餘類股照漲。"
+                    f"規則不會自動放行；請自行以質化判斷是否有系統外的例外處理，並記錄在兩套帳裡。")
+            _bg, _bd, _fg = "#1c1500", "#d97706", "#fde68a"
+        elif _diverge:
+            _msg = (f"燈號關門 {_streak} 日，等權相對大盤 {_rsp:+.1f}%（未走弱）。短期分歧很常見"
+                    f"（2015 年以來佔所有關門日 36%），回測顯示這類日子之後市場表現略優於平均，"
+                    f"但不足以改規則。連續關門達 20 日以上才值得特別留意。")
+            _bg, _bd, _fg = "#0b141e", "#1f2c3b", "#94a3b8"
+        else:
+            _msg = "目前沒有廣度分歧：燈號與等權指數方向一致。此區塊只在「燈號關門但等權仍健康」時才有意義。"
+            _bg, _bd, _fg = "#0b141e", "#1f2c3b", "#64748b"
+        html(f"<div style='background:{_bg};border:1px solid {_bd};border-radius:10px;"
+             f"padding:10px 16px;color:{_fg};font-size:0.92rem;line-height:1.7'>{_msg}</div>")
 except Exception as _e:
-    st.markdown(f'<div class="uvxy-ok">廣度分歧觀察載入失敗（{_e}），不影響其他指標。</div>',
-                unsafe_allow_html=True)
+    st.caption(f"廣度分歧觀察載入失敗（{_e}），不影響其他指標。")
 
 # ── Footer ────────────────────────────────────────────────────────
-st.markdown("---")
-st.markdown(
-    f"<div style='text-align:center;color:#334155;font-size:0.9rem'>"
-    f"數據來源：Yahoo Finance（yfinance）&nbsp;｜&nbsp;"
-    f"數據每小時自動更新 &nbsp;｜&nbsp;"
-    f"截至 {D['as_of']}"
-    f"</div>",
-    unsafe_allow_html=True
-)
+html(f"<div style='text-align:center;color:#475569;font-size:0.9rem;margin-top:8px'>"
+     f"數據來源：Yahoo Finance（yfinance）&nbsp;｜&nbsp;數據每小時自動更新&nbsp;｜&nbsp;截至 {D['as_of']}</div>")
