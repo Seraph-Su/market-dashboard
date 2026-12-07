@@ -222,39 +222,42 @@ def fetch_sp500_members() -> set:
     from io import StringIO
     headers = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"}
     resp = requests.get("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
-                        headers=headers, timeout=30)
+                        headers=headers, timeout=15)
     resp.raise_for_status()
     df = pd.read_html(StringIO(resp.text))[0]
     return set(df["Symbol"].str.replace(".", "-", regex=False).tolist())
 @st.cache_data(ttl=86400, show_spinner=False)
+def _live_leader_list(n: int = 8) -> tuple:
+    """S&P 500 市值前 n 大（合併雙股別、只留成分股）。任何一步失敗就丟出例外。
+    例外不會被 st.cache_data 快取，下次重新整理會再試；成功的名單快取一天。"""
+    from yfinance import EquityQuery
+    q = EquityQuery('and', [
+        EquityQuery('gt', ['intradaymarketcap', 200_000_000_000]),
+        EquityQuery('eq', ['region', 'us']),
+    ])
+    res = yf.screen(q, size=25, sortField='intradaymarketcap', sortAsc=False)
+    # 2026-12-07 保險：成分股名單抓不到就不用即時名單（以前會跳過過濾，
+    # 讓 TSM、SPCX 這類非成分股／新上市股票混進來，燈號跟著失真）
+    members = fetch_sp500_members()
+    out, seen = [], set()
+    for x in res.get('quotes', []):
+        s = x.get('symbol', '')
+        if not s or '.' in s:
+            continue
+        s = _SHARE_CLASS.get(s, s)
+        if s in seen or s not in members:
+            continue   # 排除 TSM、SPCX 等非 S&P 500 成分（外國發行人/新上市）
+        seen.add(s)
+        out.append(s)
+        if len(out) >= n:
+            break
+    if len(out) < 6:
+        raise ValueError(f"即時名單只有 {len(out)} 檔")
+    return tuple(out)
 def fetch_leader_list(n: int = 8) -> tuple:
-    """每日自動抓 S&P 500 市值前 n 大（合併雙股別、過濾非成分股）。失敗回退備援名單。"""
+    """每日自動抓 S&P 500 市值前 n 大；Yahoo 或維基任一失敗就用備援名單（畫面會標示）。"""
     try:
-        from yfinance import EquityQuery
-        q = EquityQuery('and', [
-            EquityQuery('gt', ['intradaymarketcap', 200_000_000_000]),
-            EquityQuery('eq', ['region', 'us']),
-        ])
-        res = yf.screen(q, size=25, sortField='intradaymarketcap', sortAsc=False)
-        try:
-            members = fetch_sp500_members()
-        except Exception:
-            members = None   # 維基抓不到就不過濾成分股
-        out, seen = [], set()
-        for x in res.get('quotes', []):
-            s = x.get('symbol', '')
-            if not s or '.' in s:
-                continue
-            s = _SHARE_CLASS.get(s, s)
-            if s in seen:
-                continue
-            if members is not None and s not in members:
-                continue   # 排除 TSM、SPCX 等非 S&P 500 成分（外國發行人/新上市）
-            seen.add(s)
-            out.append(s)
-            if len(out) >= n:
-                break
-        return tuple(out) if len(out) >= 6 else tuple(FALLBACK_LEADERS)
+        return _live_leader_list(n)
     except Exception:
         return tuple(FALLBACK_LEADERS)
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -747,7 +750,7 @@ with cr:
             <span>領先股票健康度 <span title="收盤價 vs EMA60。無緩衝 ≤4 檔亮黃燈、跌破 2% 緩衝 ≤4 檔亮紅燈"
               style="color:#94a3b8;cursor:help">ⓘ</span></span>
             <span style="font-size:0.85rem;font-weight:500;color:#64748b">
-              {'名單每日自動更新' if _list_is_live else '⚠ 使用備援名單'}</span>
+              {'名單每日自動更新' if _list_is_live else '<span style="color:#facc15" title="抓不到 S&P 500 成分股名單或市值排名，暫用固定的 8 檔備援名單">⚠ 使用備援名單</span>'}</span>
           </div>
           <div class="dz-g4">{_chips}</div>
           <div class="dz-note">
