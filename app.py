@@ -2,6 +2,27 @@ import streamlit as st
 
 st.set_page_config(page_title="美股儀表板", page_icon="📊", layout="wide")
 
+# ── 全站共用樣式（2026-12 改版）：深藍底、面板式卡片，與大盤壓力儀表板一致 ──
+#   這裡只調整外框、展開區塊與側欄；各頁自己的卡片配色不動。
+st.markdown("""
+<style>
+  .stApp { background: #0a1119; }
+  [data-testid="stSidebar"] { background: #0c1520; border-right: 1px solid #1e2b3a; }
+  [data-testid="stExpander"] details {
+    background: #0e1824; border: 1px solid #1e2b3a !important; border-radius: 12px;
+  }
+  [data-testid="stExpander"] summary:hover { color: #4ade80; }
+  [data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"]) { border-color: #1e2b3a; }
+  [data-testid="stMetric"] {
+    background: #0b141e; border: 1px solid #1f2c3b; border-radius: 12px; padding: 12px 16px;
+  }
+  [data-testid="stDataFrame"], [data-testid="stTable"] { border-radius: 10px; }
+  hr { border-color: #1e2b3a !important; }
+  .stButton button { border-radius: 10px; border-color: #1e2b3a; background: #0e1824; }
+  .stButton button:hover { border-color: #22c55e; color: #4ade80; }
+</style>
+""", unsafe_allow_html=True)
+
 # ── 導覽：照順勢交易系統的動作順序　① 進場時機 → ② 選股 → ③ 加碼＆倉位管理 ──
 home = st.Page("pages/00_Home.py", title="首頁｜每日三分鐘", icon="🏠", default=True)
 
