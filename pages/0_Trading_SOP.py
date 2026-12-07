@@ -10,6 +10,7 @@
 """
 from pathlib import Path
 import streamlit as st
+st.set_page_config(layout="wide")  # 直接打開本頁網址時也維持寬版
 import streamlit.components.v1 as components
 
 _here = Path(__file__).resolve().parent

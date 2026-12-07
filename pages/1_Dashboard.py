@@ -3,6 +3,8 @@ import yfinance as yf
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
+# 直接打開 /Dashboard 網址時 app.py 的 layout="wide" 不一定生效，頁面自己再設一次
+st.set_page_config(layout="wide")
 import re
 st.markdown("""
 <style>

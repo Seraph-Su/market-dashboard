@@ -1,4 +1,5 @@
 import streamlit as st
+st.set_page_config(layout="wide")  # 直接打開本頁網址時也維持寬版
 import pandas as pd
 import yfinance as yf
 import numpy as np
