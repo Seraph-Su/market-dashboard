@@ -32,6 +32,7 @@ timing = [
 picking = [
     st.Page("pages/5_Breakout_Screener.py", title="均線收斂突破選股", icon="📡"),
     st.Page("pages/10_Monster_Screener.py", title="怪物股選股器", icon="🦖"),
+    st.Page("pages/14_52W_HighLow.py",      title="52 週新高＆新低", icon="📶"),
 ]
 sizing = [
     st.Page("pages/11_Exposure.py", title="總曝險計算器", icon="🌡️"),

@@ -1,0 +1,47 @@
+name: 52 週新高＆新低
+
+# 每個美股交易日收盤後跑一次，比怪物股名單晚 15 分鐘，避免兩支同時推送：
+#   23:55 UTC = 台北 07:55（週二～週六）= 美東 19:55（週一～週五）
+# 也可以在 GitHub → Actions 分頁手動按 Run workflow。
+on:
+  schedule:
+    - cron: "55 23 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write          # 只需要這個：把 data/highs_lows.json commit 回 repo
+
+concurrency:
+  group: highs-lows-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安裝套件
+        run: pip install --quiet yfinance lxml
+
+      - name: 計算 52 週新高＆新低（寫到 data/）
+        run: python sync_highs_lows.py
+
+      - name: 有變更才 commit + push
+        run: |
+          if git diff --quiet -- data/highs_lows.json && git ls-files --error-unmatch data/highs_lows.json >/dev/null 2>&1; then
+            echo "結果無變化，略過 commit。"
+            exit 0
+          fi
+          git config user.name  "universe-bot"
+          git config user.email "universe-bot@users.noreply.github.com"
+          git add data/highs_lows.json
+          git commit -m "highs-lows $(date -u +%F) [auto]"
+          # 推之前先把遠端新 commit 接上來（例如怪物股名單剛推完），避免 non-fast-forward 被拒
+          git pull --rebase origin main
+          git push
