@@ -68,6 +68,8 @@ def universe() -> list:
         t = x.get("symbol", "")
         if not t or t in seen or x.get("quoteType") != "EQUITY" or x.get("exchange") not in EXCH_OK:
             continue
+        if t in SHARE_CLASS:          # 同公司雙股別只算一檔（GOOG→GOOGL、BRK-A→BRK-B），避免重複計數
+            continue
         seen.add(t)
         keep.append({"t": t, "cap": round((x.get("marketCap") or 0) / 1e9, 2),
                      "name": (x.get("shortName") or x.get("longName") or "")[:40]})

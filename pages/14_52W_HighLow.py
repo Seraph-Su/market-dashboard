@@ -44,18 +44,19 @@ st.markdown("""
   .hl-row b { height:14px; border-radius:4px; display:block; }
   .hl-row span:last-child { text-align:right; font-weight:700; }
   .hl-wrap  { max-height:640px; overflow:auto; border:1px solid #1e2b3a; border-radius:12px; }
-  table.hl  { border-collapse:collapse; width:100%; min-width:1100px; }
+  table.hl  { border-collapse:collapse; width:100%; min-width:900px; }
   table.hl th { position:sticky; top:0; z-index:1; background:#0f1a27; color:#94a3b8; font-size:0.88rem;
                 font-weight:600; text-align:right; white-space:nowrap; padding:10px 12px; border-bottom:1px solid #1e2b3a; }
   table.hl td { font-size:0.98rem; color:#cbd5e1; text-align:right; white-space:nowrap; padding:8px 12px;
                 border-bottom:1px solid #152131; }
   table.hl th.l, table.hl td.l { text-align:left; }
+  table.hl td.l { white-space:normal; }
   table.hl tr:hover td { background:#111c2a; }
   table.hl a { color:#f1f5f9; font-weight:800; text-decoration:none; }
   table.hl a:hover { color:#4ade80; }
-  .hl-name  { color:#94a3b8; font-size:0.88rem; max-width:15em; overflow:hidden; text-overflow:ellipsis; display:block; }
+  .hl-name  { color:#94a3b8; font-size:0.85rem; max-width:13em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; }
   .hl-ind   { color:#64748b; font-size:0.85rem; }
-  .tag      { display:inline-block; padding:1px 8px; border-radius:8px; font-size:0.85rem; font-weight:700; margin-right:4px; }
+  .tag      { display:inline-block; white-space:nowrap; padding:1px 8px; border-radius:8px; font-size:0.85rem; font-weight:700; margin-right:4px; }
   .tag-m    { background:#3b1d5e; color:#d8b4fe; }
   .tag-l    { background:#3a2c05; color:#facc15; }
 </style>
@@ -188,7 +189,7 @@ html(f"""
 # ── 清單 ─────────────────────────────────────────────────────────
 def when(days):
     d = min(days)
-    return "今天" if d == 0 else f"{d} 個交易日前"
+    return "今天" if d == 0 else f"{d} 日前"
 
 
 def table(sel, kind):
@@ -196,7 +197,7 @@ def table(sel, kind):
         return '<div class="hl-kpi-s" style="padding:12px 4px">這段期間沒有符合條件的股票。</div>'
     dist_lbl = "距 52 週高點" if kind == "hi" else "距 52 週低點"
     head = ("<tr><th class='l'>股票</th><th class='l'>標記</th><th class='l'>產業</th><th>市值</th><th>收盤</th>"
-            f"<th>當日漲跌</th><th>{dist_lbl}</th><th>半年漲幅</th><th>最近一次</th><th>期間內次數</th></tr>")
+            f"<th>當日漲跌</th><th>{dist_lbl}</th><th>半年漲幅</th><th title='以交易日計'>最近一次</th><th title='所選期間內創新高（低）的天數'>次數</th></tr>")
     body = []
     for r in sel:
         t = _h.escape(r["t"])
