@@ -310,11 +310,12 @@ def kpi_mae(lbl, c):
             f'<div class="wr-kpi-s">平均 {c["mae_avg"]:.1f}%，最差 5% {c["mae_p95"]:.1f}% · n={c["n"]}</div></div>')
 
 if c3m:
-    read = (f"過去 {c3m['n']} 個交易日處於相同條件（{REG_TXT[regime]}、乖離 {nice(dev_bin)}、VIX {nice(vix_bin)}）。"
-            f"之後 3 個月收高的比例是 {c3m['wr']:.0f}%"
+    _where = "在現在這個位置" if regime == cur_regime else f"在這個位置（{REG_TXT[regime]}）"
+    read = (f"依據歷史紀錄，{_where}進場，之後 3 個月獲利的比例是 {c3m['wr']:.0f}%"
             + (f"、1 個月是 {c1m['wr']:.0f}%" if c1m else "")
             + f"；3 個月內最大回檔的中位數 {c3m['mae_med']:.1f}%，"
               f"有 {c3m['p5']:.0f}% 的時候回檔超過 5%、{c3m['p10']:.0f}% 超過 10%。"
+              f"（條件：{REG_TXT[regime]}、乖離 {nice(dev_bin)}、VIX {nice(vix_bin)}，共 {c3m['n']} 個交易日）"
               "這是歷史條件分布，不代表這次會如何。")
 else:
     read = (f"過去處於相同條件（{REG_TXT[regime]}、乖離 {nice(dev_bin)}、VIX {nice(vix_bin)}）的樣本不足 {MIN_N} 筆，"
