@@ -112,6 +112,16 @@ def get_vix_bin(v):
     if v < 35: return "30~35"
     return ">35"
 
+# 趨勢摘要用的粗分組（細格太多，差距大多是雜訊；合併後才看得出規律）
+VIX_GRPS = ["<15", "15~20", "20~25", "25~30", ">30"]
+DEV_GRPS = ["<-10%", "-10~-5%", "-5~-2%", "-2~0%", "≥0%"]
+
+def get_vix_grp(v):
+    return "<15" if v < 15 else "15~20" if v < 20 else "20~25" if v < 25 else "25~30" if v < 30 else ">30"
+
+def get_dev_grp(d):
+    return "<-10%" if d < -10 else "-10~-5%" if d < -5 else "-5~-2%" if d < -2 else "-2~0%" if d < 0 else "≥0%"
+
 def nice(b):   # 顯示用：~ 改全形、負號改 −
     return b.replace("~", "～").replace("-", "−")
 
@@ -197,8 +207,32 @@ def load_matrix(ticker: str, week_key: str) -> dict:
                 by_m[m] = {"wr": float((r > 0).mean() * 100), "n": int(len(r))}
         months[regime] = {"overall": overall, "by_month": by_m}
 
+    # 趨勢摘要：粗分組（不分年線上下），並把歷史切成前後兩半檢查結論是否一致
     valid = df.dropna(subset=["vix", "dev"])
-    return {"cells": cells, "months": months,
+    mid = valid.index[len(valid) // 2]
+    trend = {}
+    for h in ("1m", "3m"):
+        sub = valid.dropna(subset=[f"fwd{h}"])
+        r = sub[f"fwd{h}"]
+        early, late = sub.index < mid, sub.index >= mid
+        base = {"wr": float((r > 0).mean() * 100), "avg": float(r.mean() * 100), "n": int(len(r)),
+                "wr_a": float((r[early] > 0).mean() * 100), "wr_b": float((r[late] > 0).mean() * 100)}
+        groups = {}
+        for dim, col, fn, order in (("vix", "vix", get_vix_grp, VIX_GRPS), ("dev", "dev", get_dev_grp, DEV_GRPS)):
+            g = sub[col].map(fn)
+            out = {}
+            for name in order:
+                m = g == name
+                rr, ra, rb = r[m], r[m & early], r[m & late]
+                if len(rr) < 20:
+                    continue
+                out[name] = {"n": int(len(rr)), "wr": float((rr > 0).mean() * 100), "avg": float(rr.mean() * 100),
+                             "wr_a": float((ra > 0).mean() * 100) if len(ra) >= 20 else None,
+                             "wr_b": float((rb > 0).mean() * 100) if len(rb) >= 20 else None}
+            groups[dim] = out
+        trend[h] = {"base": base, **groups}
+
+    return {"cells": cells, "months": months, "trend": trend, "mid": str(mid.date()),
             "start": str(valid.index[0].date()), "end": str(valid.index[-1].date())}
 
 @st.cache_data(ttl=3600, show_spinner="載入即時行情中…")
@@ -349,6 +383,83 @@ html(f"""
   <div class="wr-read"><b>怎麼讀：</b>{read}</div>
   {f'<div class="wr-slice">{slice_txt}</div>' if slice_txt else ''}
 </div>""")
+
+# ── 趨勢摘要：VIX 越高／離季線越遠，勝率是否越高？ ─────────────────────
+T = M["trend"][H]
+TB = T["base"]
+
+def steady(g):
+    """前後兩半都高於（低於）各自的全體勝率才算穩定。"""
+    a, b = g.get("wr_a"), g.get("wr_b")
+    if a is None or b is None:
+        return "樣本少", "#64748b"
+    if a > TB["wr_a"] + 2 and b > TB["wr_b"] + 2:
+        return "穩定偏高", "#5eead4"
+    if a < TB["wr_a"] - 2 and b < TB["wr_b"] - 2:
+        return "穩定偏低", "#e0895a"
+    return "不穩定", "#94a3b8"
+
+def trend_fig(groups, order, cur, ytitle):
+    names = [g for g in order if g in groups]
+    gs = [groups[g] for g in names]
+    lab = [nice(g) for g in names]
+    tags = [steady(g) for g in gs]
+    fig = go.Figure(go.Bar(
+        y=lab, x=[g["wr"] for g in gs], orientation="h",
+        marker=dict(color=[g["wr"] for g in gs], colorscale=[[0, "#C4653A"], [0.5, "#E8D5B0"], [1, "#1E6F66"]],
+                    cmin=30, cmax=90,
+                    line=dict(color=["#f59e0b" if n == cur else "rgba(0,0,0,0)" for n in names], width=4)),
+        text=[f"<b>{g['wr']:.0f}%</b>  <span style='color:{c}'>{t}</span>" for g, (t, c) in zip(gs, tags)],
+        textposition="outside", textfont=dict(size=14, color="#e2e8f0"), cliponaxis=False,
+        customdata=[[g["n"], g["avg"], "—" if g["wr_a"] is None else f"{g['wr_a']:.0f}%",
+                     "—" if g["wr_b"] is None else f"{g['wr_b']:.0f}%"] for g in gs],
+        hovertemplate=(f"{ytitle} %{{y}}<br>{horizon}勝率 %{{x:.1f}}%　平均報酬 %{{customdata[1]:+.2f}}%<br>"
+                       f"前半段 %{{customdata[2]}}／後半段 %{{customdata[3]}}<br>n=%{{customdata[0]}}<extra></extra>")))
+    fig.add_vline(x=TB["wr"], line=dict(color="#94a3b8", dash="dash", width=2), layer="below")
+    fig.add_annotation(x=TB["wr"], y=1.0, yref="paper", yanchor="bottom", showarrow=False,
+                       text=f"全體 {TB['wr']:.0f}%", font=dict(size=13, color="#94a3b8"))
+    fig.update_xaxes(range=[30, 118], tickvals=[40, 60, 80, 100], ticksuffix="%", tickfont=dict(size=12, color="#94a3b8"),
+                     gridcolor="#1e2b3a", zeroline=False, fixedrange=True)
+    fig.update_yaxes(title=dict(text=ytitle, font=dict(size=14, color="#cbd5e1")),
+                     tickfont=dict(size=14, color="#cbd5e1"), autorange="reversed", fixedrange=True)
+    fig.update_layout(height=300, margin=dict(l=10, r=10, t=30, b=10), bargap=0.35,
+                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                      hoverlabel=dict(bgcolor="#0b141e", bordercolor="#334155", font=dict(size=13, color="#e2e8f0")))
+    return fig
+
+cur_vg, cur_dg = get_vix_grp(Q["vix"]), get_dev_grp(live["dev"])
+gv, gd = T["vix"].get(cur_vg), T["dev"].get(cur_dg)
+
+def _one(label, cur, g):
+    if not g:
+        return f"{label} {nice(cur)}：樣本不足"
+    t, c = steady(g)
+    diff = g["wr"] - TB["wr"]
+    return (f'{label} <b>{nice(cur)}</b> 這組的 {horizon}勝率 <b style="color:{wr_col(g["wr"])}">{g["wr"]:.0f}%</b>'
+            + (f'（與全體差不多，' if abs(diff) < 2 else f'（比全體{"高" if diff > 0 else "低"} {abs(diff):.0f} 點，')
+            + f'<span style="color:{c}">{t}</span>）')
+
+html(f"""
+<div class="wr-panel" style="padding-bottom:6px">
+  <div class="wr-h2">趨勢摘要：VIX 越高、離季線越遠，{horizon}後賺錢的機率越高嗎？</div>
+  <div class="wr-sub" style="margin-top:6px">把小格子合併成 5 組來看規律（{idx_name}，不分年線上下，全部 {TB['n']:,} 個交易日）。
+    虛線是全體勝率 {TB['wr']:.0f}%；橙框是現在所在的組。</div>
+  <div class="wr-read">現在：{_one("VIX", cur_vg, gv)}；{_one("乖離", cur_dg, gd)}。</div>
+  <div class="wr-legend" style="margin-top:8px">
+    <span><b style="color:#5eead4">穩定偏高</b>／<b style="color:#e0895a">穩定偏低</b>：把歷史從 {M['mid']} 切成前後兩半，
+      兩半都比各自的全體勝率高（低）2 點以上</span>
+    <span><b style="color:#94a3b8">不穩定</b>：兩半結論不一致，可能只是某段行情造成的</span>
+  </div>
+</div>""")
+t1, t2 = st.columns(2)
+with t1:
+    st.plotly_chart(trend_fig(T["vix"], VIX_GRPS, cur_vg, "VIX"), use_container_width=True,
+                    config={"displayModeBar": False}, key="wr_tr_vix")
+with t2:
+    st.plotly_chart(trend_fig(T["dev"], DEV_GRPS, cur_dg, "EMA60 乖離"), use_container_width=True,
+                    config={"displayModeBar": False}, key="wr_tr_dev")
+st.caption("勝率高不等於風險低：恐慌時進場的平均報酬較高，但期間內的回檔也更深（游標停在長條上看平均報酬與前後半勝率）。"
+           "下方細格熱圖每格樣本少、相鄰交易日高度重疊，格子間的差距大多是雜訊，請以這裡的粗分組為主。")
 
 # ── 熱圖（一張全寬網格）──────────────────────────────────────────────
 data = M["cells"][(regime, H)]
