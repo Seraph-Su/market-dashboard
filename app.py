@@ -28,6 +28,8 @@ home = st.Page("pages/00_Home.py", title="首頁｜每日三分鐘", icon="🏠"
 
 timing = [
     st.Page("pages/1_Dashboard.py",       title="大盤壓力儀表板", icon="📊"),
+    # 2026-12-11 移出封存；url_path 固定為 WinRate_Matrix，舊連結 /WinRate_Matrix 仍可開
+    st.Page("pages/6_WinRate_Matrix.py",  title="多指數勝率矩陣", icon="🎯", url_path="WinRate_Matrix"),
 ]
 picking = [
     st.Page("pages/5_Breakout_Screener.py", title="均線收斂突破選股", icon="📡"),
@@ -47,7 +49,6 @@ archived = [
     st.Page("pages/3_Sector_Rotation.py",   title="[封存] 細分產業週報", icon="🇺🇸"),
     st.Page("pages/7_Position_Sizing.py",   title="[封存] 加碼比例計算器", icon="📉"),    # 封存 2026-09-12
     st.Page("pages/9_ATR_Pullback_Stats.py", title="[封存] ATR 回檔機率", icon="🌡️"),    # 封存 2026-09-12
-    st.Page("pages/6_WinRate_Matrix.py",    title="[封存] 四大指數勝率矩陣", icon="🎯"),  # 封存 2026-12-04（改用 TQQQ 低接策略）
 ]
 
 with st.sidebar:
@@ -55,6 +56,8 @@ with st.sidebar:
     st.markdown("<span style='color:#64748b;font-size:0.75rem'>順勢交易系統　進場 → 選股 → 加碼與倉位</span>",
                 unsafe_allow_html=True)
     show_archived = st.toggle("顯示封存頁面", value=False)
+    st.markdown("<span style='color:#64748b;font-size:0.75rem'>「多指數勝率矩陣」已從封存移至「① 進場時機」</span>",
+                unsafe_allow_html=True)
 
 sections = {
     "": [home],
