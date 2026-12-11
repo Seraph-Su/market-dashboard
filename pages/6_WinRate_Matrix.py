@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import yfinance as yf
+from quote_fix import fill_latest_close
 from scipy import stats
 import warnings
 warnings.filterwarnings("ignore")
@@ -206,9 +207,13 @@ def load_quotes(hour_key: str) -> dict:
     close = raw["Close"].copy()
     close.columns = [c[-1] if isinstance(c, tuple) else str(c) for c in close.columns]
     close.index = pd.to_datetime(close.index).tz_localize(None)
-    vix = _close(yf.download("^VIX", period="5d", interval="1d", auto_adjust=False, progress=False))
-    vix_v = float(vix.iloc[-1])
-    out = {"vix": vix_v, "vix_bin": get_vix_bin(vix_v),
+    vix = _close(yf.download("^VIX", period="10d", interval="1d", auto_adjust=False, progress=False)).to_frame("^VIX")
+    vix.index = pd.to_datetime(vix.index).tz_localize(None)
+    # Yahoo 日線收盤後常先出現「有量沒價」的空殼列 → 用盤中最後成交補上，否則會落後一天
+    close, filled = fill_latest_close(close)
+    vix, vfilled = fill_latest_close(vix)
+    vix_v = float(vix["^VIX"].dropna().iloc[-1])
+    out = {"vix": vix_v, "vix_bin": get_vix_bin(vix_v), "filled": filled + vfilled,
            "fetched_at": datetime.now(TPE).strftime("%Y-%m-%d %H:%M")}
     for t in INDEXES.values():
         try:
@@ -329,7 +334,7 @@ html(f"""
 <div class="wr-panel">
   <div class="wr-h2">現在的位置：{idx_name}（{ticker}） · {REG_TXT[regime]} {badge} {other}</div>
   <div class="wr-chips">
-    <span class="wr-chip">最新收盤 <b>${live['price']:,.2f}</b>（{live['as_of']}）</span>
+    <span class="wr-chip" {'title="Yahoo 日線尚未入帳，以盤中最後成交價補上"' if ticker in Q.get('filled', []) else ''}>最新收盤 <b>${live['price']:,.2f}</b>（{live['as_of']}{'＊' if ticker in Q.get('filled', []) else ''}）</span>
     <span class="wr-chip">EMA60 <b>${live['ema60']:,.2f}</b></span>
     <span class="wr-chip">乖離率 <b>{live['dev']:+.2f}%</b> · 桶 <b>{nice(dev_bin)}</b></span>
     <span class="wr-chip">VIX <b>{Q['vix']:.2f}</b> · 桶 <b>{nice(vix_bin)}</b></span>
@@ -467,4 +472,5 @@ with st.expander("統計說明與注意事項（勝率與下跌深度僅供參�
 """)
 
 st.caption(f"數據來源：Yahoo Finance（yfinance）｜ {idx_name}（{ticker}）回測 {M['start']} ～ {M['end']}，每週更新 ｜ "
-           f"即時行情每小時更新，最近一次更新於 {Q['fetched_at']}（臺北時間），收盤截至 {live['as_of']}（美東）")
+           f"即時行情每小時更新，最近一次更新於 {Q['fetched_at']}（臺北時間），收盤截至 {live['as_of']}（美東）"
+           + ("｜＊Yahoo 日線尚未入帳，最新收盤以盤中最後成交價補上" if Q.get("filled") else ""))
