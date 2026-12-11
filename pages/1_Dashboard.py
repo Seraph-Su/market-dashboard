@@ -3,6 +3,7 @@ import yfinance as yf
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
+from quote_fix import fill_latest_close
 # 直接打開 /Dashboard 網址時 app.py 的 layout="wide" 不一定生效，頁面自己再設一次
 st.set_page_config(layout="wide")
 import re
@@ -135,6 +136,9 @@ def fetch_data():
         close['CME'] = cme_close.reindex(close.index)
     else:
         close['CME'] = float('nan')
+    close.index = pd.to_datetime(close.index).tz_localize(None)
+    # 2026-12-11：空殼列的收盤價先用盤中最後成交補上，SPY 錨點就不會把當天整列丟掉
+    close, _filled = fill_latest_close(close)
     close = close.dropna(how='all')
     # ── 以 SPY 為錨（2026-09-16 修）──────────────────────────────
     # Yahoo 偶爾會先放出當日「有量沒價」的空殼列：ETF／個股 Close = NaN 但 Volume 有值，
@@ -179,6 +183,7 @@ def fetch_data():
             return default
     return {
         'as_of':            str(latest.date()),
+        'filled':           list(_filled),
         'spy_price':        _safe(spy.iloc[-1]),
         'spy_200ma_val':    _safe(ma200.iloc[-1]),
         'spy_vs_200ma':     _safe((spy.iloc[-1] / ma200.iloc[-1] - 1) * 100),
@@ -267,6 +272,8 @@ def fetch_leaders(leaders: tuple):
                       auto_adjust=True, progress=False)
     close = raw['Close'].copy()
     close.columns = [c[-1] if isinstance(c, tuple) else str(c) for c in close.columns]
+    close.index = pd.to_datetime(close.index).tz_localize(None)
+    close, _ = fill_latest_close(close, list(leaders))
     close = close.dropna(how='all')
     detail, above0_cols = [], {}
     for t in leaders:
@@ -566,7 +573,7 @@ with top_l:
       <span class="dz-sep"></span>
       <span class="dz-tag" style="color:{C['green'] if _up200 else C['red']}">{'牛市確立' if _up200 else '跌破年線'}</span>
       <span class="dz-sep"></span>
-      <span class="dz-meta">數據時間 &nbsp;{D['as_of']}</span>
+      <span class="dz-meta" {'title="Yahoo 日線尚未入帳，最新收盤以盤中最後成交價補上"' if D.get('filled') else ''}>數據時間 &nbsp;{D['as_of']}{'＊' if D.get('filled') else ''}</span>
       <span style="flex:1"></span>
       <span class="dz-pill" style="color:{C[_ec]}"><span class="dz-dot"></span>{_et}</span>
     </div>""")
