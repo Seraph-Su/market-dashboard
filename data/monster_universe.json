@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-25T03:20:30",
+ "built_at": "2026-12-26T03:19:40",
  "min_cap_b": 1.0,
  "min_52w": 50.0,
  "rows": [
@@ -114,6 +114,11 @@
    "name": "Phillips 66"
   },
   {
+   "t": "MSI",
+   "cap": 94.025,
+   "name": "Motorola Solutions, Inc."
+  },
+  {
    "t": "EQNR",
    "cap": 91.038,
    "name": "Equinor ASA"
@@ -167,11 +172,6 @@
    "t": "LITE",
    "cap": 57.343,
    "name": "Lumentum Holdings Inc."
-  },
-  {
-   "t": "KEYS",
-   "cap": 52.408,
-   "name": "Keysight Technologies Inc."
   },
   {
    "t": "HUM",
@@ -249,6 +249,11 @@
    "name": "United Microelectronics Corpora"
   },
   {
+   "t": "LH",
+   "cap": 30.959,
+   "name": "Labcorp Holdings Inc."
+  },
+  {
    "t": "ATI",
    "cap": 30.468,
    "name": "ATI Inc."
@@ -305,7 +310,7 @@
   },
   {
    "t": "ENTG",
-   "cap": 21.993,
+   "cap": 21.921,
    "name": "Entegris, Inc."
   },
   {
@@ -317,6 +322,11 @@
    "t": "RVTY",
    "cap": 17.7,
    "name": "Revvity, Inc."
+  },
+  {
+   "t": "PR",
+   "cap": 17.353,
+   "name": "Permian Resources Corporation"
   },
   {
    "t": "CRL",
@@ -394,6 +404,11 @@
    "name": "SentinelOne, Inc."
   },
   {
+   "t": "SKM",
+   "cap": 11.931,
+   "name": "SK Telecom Co., Ltd."
+  },
+  {
    "t": "FRO",
    "cap": 11.425,
    "name": "Frontline Plc"
@@ -427,11 +442,6 @@
    "t": "HNGE",
    "cap": 10.668,
    "name": "Hinge Health, Inc."
-  },
-  {
-   "t": "SMTC",
-   "cap": 10.513,
-   "name": "Semtech Corporation"
   },
   {
    "t": "LTH",
@@ -699,6 +709,11 @@
    "name": "International Seaways, Inc."
   },
   {
+   "t": "YOU",
+   "cap": 8.23,
+   "name": "Clear Secure, Inc."
+  },
+  {
    "t": "LIVN",
    "cap": 5.291,
    "name": "LivaNova PLC"
@@ -824,6 +839,11 @@
    "name": "Materion Corporation"
   },
   {
+   "t": "AGLT",
+   "cap": 4.324,
+   "name": "Agility Robotics, Inc."
+  },
+  {
    "t": "MXL",
    "cap": 4.3,
    "name": "MaxLinear, Inc"
@@ -892,6 +912,11 @@
    "t": "MBX",
    "cap": 3.875,
    "name": "MBX Biosciences, Inc."
+  },
+  {
+   "t": "BATRK",
+   "cap": 3.834,
+   "name": "Atlanta Braves Holdings, Inc. -"
   },
   {
    "t": "FIGS",
@@ -1064,6 +1089,11 @@
    "name": "CoreCivic, Inc."
   },
   {
+   "t": "LYCA",
+   "cap": 2.701,
+   "name": "Lycia Therapeutics, Inc."
+  },
+  {
    "t": "NMM",
    "cap": 2.7,
    "name": "Navios Maritime Partners LP"
@@ -1117,6 +1147,11 @@
    "t": "ALMR",
    "cap": 2.36,
    "name": "Alamar Biosciences, Inc."
+  },
+  {
+   "t": "NEOG",
+   "cap": 2.345,
+   "name": "Neogen Corporation"
   },
   {
    "t": "PURR",
@@ -1244,6 +1279,11 @@
    "name": "IDT Corporation"
   },
   {
+   "t": "NGL",
+   "cap": 1.948,
+   "name": "NGL ENERGY PARTNERS LP"
+  },
+  {
    "t": "ULCC",
    "cap": 1.909,
    "name": "Frontier Group Holdings, Inc."
@@ -1279,6 +1319,11 @@
    "name": "Upbound Group, Inc."
   },
   {
+   "t": "PRG",
+   "cap": 1.795,
+   "name": "PROG Holdings, Inc."
+  },
+  {
    "t": "RLJ",
    "cap": 1.797,
    "name": "RLJ Lodging Trust"
@@ -1292,11 +1337,6 @@
    "t": "AEHR",
    "cap": 1.663,
    "name": "Aehr Test Systems"
-  },
-  {
-   "t": "VIR",
-   "cap": 1.662,
-   "name": "Vir Biotechnology, Inc."
   },
   {
    "t": "CMPS",
@@ -1337,11 +1377,6 @@
    "t": "PBT",
    "cap": 1.443,
    "name": "PBT Land and Minerals, Inc."
-  },
-  {
-   "t": "WOLF",
-   "cap": 1.441,
-   "name": "Wolfspeed, Inc."
   },
   {
    "t": "RSKD",
@@ -1389,6 +1424,11 @@
    "name": "Target Hospitality Corp."
   },
   {
+   "t": "EE",
+   "cap": 4.795,
+   "name": "Excelerate Energy, Inc."
+  },
+  {
    "t": "SLN",
    "cap": 1.259,
    "name": "Silence Therapeutics Plc - Amer"
@@ -1424,6 +1464,11 @@
    "name": "Seneca Foods Corp."
   },
   {
+   "t": "EPC",
+   "cap": 1.216,
+   "name": "Edgewell Personal Care Company"
+  },
+  {
    "t": "SENEA",
    "cap": 1.21,
    "name": "Seneca Foods Corp."
@@ -1432,6 +1477,11 @@
    "t": "AMN",
    "cap": 1.208,
    "name": "AMN Healthcare Services Inc"
+  },
+  {
+   "t": "NBR",
+   "cap": 1.202,
+   "name": "Nabors Industries Ltd."
   },
   {
    "t": "DRTS",
@@ -1457,11 +1507,6 @@
    "t": "IMC",
    "cap": 1.077,
    "name": "IMC Rare Earths Ltd"
-  },
-  {
-   "t": "ICHR",
-   "cap": 1.065,
-   "name": "Ichor Holdings"
   },
   {
    "t": "IRWD",
