@@ -1,13 +1,8 @@
 {
- "built_at": "2027-01-01T03:59:27",
+ "built_at": "2027-01-02T03:40:16",
  "min_cap_b": 1.0,
  "min_52w": 50.0,
  "rows": [
-  {
-   "t": "ANT",
-   "cap": 1934.153,
-   "name": "Anthropic, PBC"
-  },
   {
    "t": "AMD",
    "cap": 771.873,
@@ -47,11 +42,6 @@
    "t": "DELL",
    "cap": 222.975,
    "name": "Dell Technologies Inc."
-  },
-  {
-   "t": "ARM",
-   "cap": 183.569,
-   "name": "Arm Holdings plc"
   },
   {
    "t": "FTNT",
@@ -99,11 +89,6 @@
    "name": "Phillips 66"
   },
   {
-   "t": "PWR",
-   "cap": 99.341,
-   "name": "Quanta Services, Inc."
-  },
-  {
    "t": "SNDK",
    "cap": 95.357,
    "name": "Sandisk Corporation"
@@ -112,11 +97,6 @@
    "t": "EQNR",
    "cap": 93.629,
    "name": "Equinor ASA"
-  },
-  {
-   "t": "MSI",
-   "cap": 93.511,
-   "name": "Motorola Solutions, Inc."
   },
   {
    "t": "SU",
@@ -132,11 +112,6 @@
    "t": "TGT",
    "cap": 71.058,
    "name": "Target Corporation"
-  },
-  {
-   "t": "MPWR",
-   "cap": 67.469,
-   "name": "Monolithic Power Systems, Inc."
   },
   {
    "t": "ASX",
@@ -177,11 +152,6 @@
    "t": "HUM",
    "cap": 52.797,
    "name": "Humana Inc."
-  },
-  {
-   "t": "UI",
-   "cap": 50.864,
-   "name": "Ubiquiti Inc."
   },
   {
    "t": "CVE",
@@ -460,7 +430,7 @@
   },
   {
    "t": "ZETA",
-   "cap": 9.592,
+   "cap": 9.692,
    "name": "Zeta Global Holdings Corp."
   },
   {
@@ -639,11 +609,6 @@
    "name": "CMB.TECH NV"
   },
   {
-   "t": "SAIC",
-   "cap": 6.305,
-   "name": "Science Applications Internatio"
-  },
-  {
    "t": "AVT",
    "cap": 6.282,
    "name": "Avnet, Inc."
@@ -694,11 +659,6 @@
    "name": "Remitly Global, Inc."
   },
   {
-   "t": "VRNS",
-   "cap": 5.734,
-   "name": "Varonis Systems, Inc."
-  },
-  {
    "t": "DNTH",
    "cap": 5.726,
    "name": "Dianthus Therapeutics, Inc."
@@ -744,11 +704,6 @@
    "name": "The Chefs' Warehouse, Inc."
   },
   {
-   "t": "SPHR",
-   "cap": 5.048,
-   "name": "Sphere Entertainment Co."
-  },
-  {
    "t": "ADPT",
    "cap": 5.028,
    "name": "Adaptive Biotechnologies Corpor"
@@ -777,6 +732,11 @@
    "t": "MAAS",
    "cap": 4.846,
    "name": "Maase Inc."
+  },
+  {
+   "t": "MEOH",
+   "cap": 4.74,
+   "name": "Methanex Corporation"
   },
   {
    "t": "AVPT",
@@ -1014,11 +974,6 @@
    "name": "Acadia Healthcare Company, Inc."
   },
   {
-   "t": "PK",
-   "cap": 3.254,
-   "name": "Park Hotels & Resorts Inc."
-  },
-  {
    "t": "AMC",
    "cap": 3.24,
    "name": "AMC Entertainment Holdings, Inc"
@@ -1042,6 +997,11 @@
    "t": "ATRO",
    "cap": 3.102,
    "name": "Astronics Corporation"
+  },
+  {
+   "t": "AYA",
+   "cap": 3.066,
+   "name": "Aya Gold & Silver Inc."
   },
   {
    "t": "PLSE",
@@ -1159,11 +1119,6 @@
    "name": "LandBridge Corporation"
   },
   {
-   "t": "DMRA",
-   "cap": 2.326,
-   "name": "Damora Therapeutics, Inc."
-  },
-  {
    "t": "NEO",
    "cap": 2.324,
    "name": "NeoGenomics, Inc."
@@ -1217,11 +1172,6 @@
    "t": "RDWR",
    "cap": 2.195,
    "name": "Radware Ltd."
-  },
-  {
-   "t": "DCO",
-   "cap": 2.193,
-   "name": "Ducommun Incorporated"
   },
   {
    "t": "PENG",
@@ -1344,11 +1294,6 @@
    "name": "Upbound Group, Inc."
   },
   {
-   "t": "HCSG",
-   "cap": 1.751,
-   "name": "Healthcare Services Group, Inc."
-  },
-  {
    "t": "NAT",
    "cap": 1.738,
    "name": "Nordic American Tankers Limited"
@@ -1439,11 +1384,6 @@
    "name": "Absci Corporation"
   },
   {
-   "t": "EE",
-   "cap": 4.789,
-   "name": "Excelerate Energy, Inc."
-  },
-  {
    "t": "TH",
    "cap": 1.296,
    "name": "Target Hospitality Corp."
@@ -1522,11 +1462,6 @@
    "t": "PUBM",
    "cap": 1.112,
    "name": "PubMatic, Inc."
-  },
-  {
-   "t": "AMBQ",
-   "cap": 1.084,
-   "name": "Ambiq Micro, Inc."
   },
   {
    "t": "OSPN",
